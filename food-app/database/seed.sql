@@ -1,0 +1,154 @@
+--USER INSERTS 20 COUNT
+INSERT OR IGNORE INTO user(username, password, role) VALUES('bsmith', '$2y$10$7Hhf59XBnuGzBalsaENTgeaI3DxSxu2NlxhjdFSLTRm7jHYaz2K9q', 'Admin');
+INSERT OR IGNORE INTO user(username, password, role) VALUES('pjones', '$2y$10$EiUurQmFoBJVGJty4YblHeQRA0lFg9fmXv2rtc4pahtu2Nj7iNqZa', 'user');
+INSERT OR IGNORE INTO user(username, password, role) VALUES('asmith', '$2y$10$EiUurQmFoBJVGJty4YblHeQRA0lFg9fmXv2rtc4pahtu2Nj7iNqZa', 'user');
+INSERT OR IGNORE INTO user(username, password, role) VALUES('puuvai', '$2y$10$EiUurQmFoBJVGJty4YblHeQRA0lFg9fmXv2rtc4pahtu2Nj7iNqZa', 'user');
+INSERT OR IGNORE INTO user(username, password, role) VALUES('briding', '$2y$10$EiUurQmFoBJVGJty4YblHeQRA0lFg9fmXv2rtc4pahtu2Nj7iNqZa', 'user');
+INSERT OR IGNORE INTO user(username, password, role) VALUES('benh', '$2y$10$EiUurQmFoBJVGJty4YblHeQRA0lFg9fmXv2rtc4pahtu2Nj7iNqZa', 'user');
+INSERT OR IGNORE INTO user(username, password, role) VALUES('jjohnson', '$2y$10$EiUurQmFoBJVGJty4YblHeQRA0lFg9fmXv2rtc4pahtu2Nj7iNqZa', 'user');
+INSERT OR IGNORE INTO user(username, password, role) VALUES('ssmith', '$2y$10$EiUurQmFoBJVGJty4YblHeQRA0lFg9fmXv2rtc4pahtu2Nj7iNqZa', 'user');
+INSERT OR IGNORE INTO user(username, password, role) VALUES('mtyson', '$2y$10$EiUurQmFoBJVGJty4YblHeQRA0lFg9fmXv2rtc4pahtu2Nj7iNqZa', 'user');
+INSERT OR IGNORE INTO user(username, password, role) VALUES('acondon', '$2y$10$EiUurQmFoBJVGJty4YblHeQRA0lFg9fmXv2rtc4pahtu2Nj7iNqZa', 'user');
+INSERT OR IGNORE INTO user(username, password, role) VALUES('jhurts', '$2y$10$EiUurQmFoBJVGJty4YblHeQRA0lFg9fmXv2rtc4pahtu2Nj7iNqZa', 'user');
+INSERT OR IGNORE INTO user(username, password, role) VALUES('jkelce', '$2y$10$EiUurQmFoBJVGJty4YblHeQRA0lFg9fmXv2rtc4pahtu2Nj7iNqZa', 'user');
+INSERT OR IGNORE INTO user(username, password, role) VALUES('dsmith', '$2y$10$EiUurQmFoBJVGJty4YblHeQRA0lFg9fmXv2rtc4pahtu2Nj7iNqZa', 'user');
+INSERT OR IGNORE INTO user(username, password, role) VALUES('jmailata', '$2y$10$EiUurQmFoBJVGJty4YblHeQRA0lFg9fmXv2rtc4pahtu2Nj7iNqZa', 'user');
+INSERT OR IGNORE INTO user(username, password, role) VALUES('jmilton', '$2y$10$EiUurQmFoBJVGJty4YblHeQRA0lFg9fmXv2rtc4pahtu2Nj7iNqZa', 'user');
+INSERT OR IGNORE INTO user(username, password, role) VALUES('mlemon', '$2y$10$EiUurQmFoBJVGJty4YblHeQRA0lFg9fmXv2rtc4pahtu2Nj7iNqZa', 'user');
+INSERT OR IGNORE INTO user(username, password, role) VALUES('jelliott', '$2y$10$EiUurQmFoBJVGJty4YblHeQRA0lFg9fmXv2rtc4pahtu2Nj7iNqZa', 'user');
+INSERT OR IGNORE INTO user(username, password, role) VALUES('jcarter', '$2y$10$EiUurQmFoBJVGJty4YblHeQRA0lFg9fmXv2rtc4pahtu2Nj7iNqZa', 'user');
+INSERT OR IGNORE INTO user(username, password, role) VALUES('bmann', '$2y$10$EiUurQmFoBJVGJty4YblHeQRA0lFg9fmXv2rtc4pahtu2Nj7iNqZa', 'user');
+INSERT OR IGNORE INTO user(username, password, role) VALUES('cgiroux', '$2y$10$EiUurQmFoBJVGJty4YblHeQRA0lFg9fmXv2rtc4pahtu2Nj7iNqZa', 'user');
+-- MEMBER INSERTS 20 COUNT
+INSERT OR IGNORE INTO member(name, email, user_ID) VALUES('Brad Smith', 'bsmith@example.com', 1);
+INSERT OR IGNORE INTO member(name, email, user_ID) VALUES('Paul Jones', 'pjones@example.com', 2);
+INSERT OR IGNORE INTO member(name, email, user_ID) VALUES('Andrew Smith', 'asmith@example.com', 3);
+INSERT OR IGNORE INTO member(name, email, user_ID) VALUES('Puuvai Duarte', 'pduarte@example.com', 4);
+INSERT OR IGNORE INTO member(name, email, user_ID) VALUES('Brayden Riding', 'briding@example.com', 5);
+INSERT OR IGNORE INTO member(name, email, user_ID) VALUES('Ben Hinchman', 'bhinchman@example.com', 6);
+INSERT OR IGNORE INTO member(name, email, user_ID) VALUES('John Johnson', 'jjohnson@example.com', 7);
+INSERT OR IGNORE INTO member(name, email, user_ID) VALUES('Steven Smith', 'ssmith@example.com', 8);
+INSERT OR IGNORE INTO member(name, email, user_ID) VALUES('Mike Tyson', 'mtyson@example.com', 9);
+INSERT OR IGNORE INTO member(name, email, user_ID) VALUES('Annie Condon', 'acondon@example.com', 10);
+INSERT OR IGNORE INTO member(name, email, user_ID) VALUES('Jalen Hurts', 'jhurts@example.com', 11);
+INSERT OR IGNORE INTO member(name, email, user_ID) VALUES('Jason Kelce', 'jkelce@example.com', 12);
+INSERT OR IGNORE INTO member(name, email, user_ID) VALUES('Devonta Smith', 'dsmith@example.com',13);
+INSERT OR IGNORE INTO member(name, email, user_ID) VALUES('Jordan Mailata', 'jmailata@example.com', 14);
+INSERT OR IGNORE INTO member(name, email, user_ID) VALUES('Joe Milton', 'jmilton@example.com', 15);
+INSERT OR IGNORE INTO member(name, email, user_ID) VALUES('Makai Lemon', 'mlemon@example.com', 16);
+INSERT OR IGNORE INTO member(name, email, user_ID) VALUES('Jake Elliott', 'jelliott@example.com', 17);
+INSERT OR IGNORE INTO member(name, email, user_ID) VALUES('Jalen Carter', 'jcarter@example.com', 18);
+INSERT OR IGNORE INTO member(name, email, user_ID) VALUES('Branden Mann', 'bmann@example.com', 19);
+INSERT OR IGNORE INTO member(name, email, user_ID) VALUES('Claude Giroux', 'cgiroux@example.com', 20);
+--RESTAURANT 5 COUNT
+INSERT OR IGNORE INTO restaurant(restaurant_name, description, address, owner_name, phone, email, type, membership, user_id)
+VALUES ('Lemons Drinks', 'Variety drinks available all ages!', '9 Catch Street, Salt Lake City, UT 84112', 'Makai Lemon', '111-111-1111', 'lemondrinks@example.com', 'Beverages' 'Premium', 16 );
+INSERT OR IGNORE INTO restaurant(restaurant_name, description, address, owner_name, phone, email, type, membership, user_id)
+VALUES ('Jakes Sandwiches', 'Delicious Subs, Hoagies, and other Sandwiches', '4 Kick Street, Salt Lake City, UT 84112', 'Jake Elliott', '222-222-2222', 'jakesandwich@example.com', 'Sandwich' 'Premium', 17 );
+INSERT OR IGNORE INTO restaurant(restaurant_name, description, address, owner_name, phone, email, type, membership, user_id)
+VALUES ('Jalens Smokehouse', 'Savory and Smokey BBQ', '98 Sack Street, Salt Lake City, UT 84112', 'Jalen Carter', '333-333-3333', 'cartersbbq@example.com', 'Barbeque' 'Basic', 18 );
+INSERT OR IGNORE INTO restaurant(restaurant_name, description, address, owner_name, phone, email, type, membership, user_id)
+VALUES ('Manns Ramen Shop', 'Japanese and Korean Cuisine', '10 Hold Street, Salt Lake City, UT 84112', 'Braden Mann', '444-444-4444', 'mannramen@example.com', 'Asian' 'Premium', 19 );
+INSERT OR IGNORE INTO restaurant(restaurant_name, description, address, owner_name, phone, email, type, membership, user_id)
+VALUES ('Claudes Roadhause', 'Family food for everyone!', '28 Center Street, Salt Lake City, UT 84112', 'Claude Giroux', '555-555-5555', 'cgroadhouse@example.com', 'Country' 'Premium', 20 );
+--FOOD 35 (7 per Restaurant) COUNT
+INSERT OR IGNORE INTO food (name, description, type, price, restaurant_ID) VALUES ('Lemons-ade Small', 'A sweet and sour refreshing drink! 16 FL. OZ.', 'Beverage', 6.50, 1);
+INSERT OR IGNORE INTO food (name, description, type, price, restaurant_ID) VALUES ('Lemons-ade Medium', 'A sweet and sour refreshing drink! 24 FL. OZ.', 'Beverage', 8.50, 1);
+INSERT OR IGNORE INTO food (name, description, type, price, restaurant_ID) VALUES ('Lemons-ade Large', 'A sweet and sour refreshing drink! 32 FL. OZ.', 'Beverage', 10.50, 1);
+INSERT OR IGNORE INTO food (name, description, type, price, restaurant_ID) VALUES ('Zero Sugar Lemons-ade Small', 'A sweet and sour refreshing drink! With No Sugar! 16 FL. OZ.', 'Beverage', 6.75, 1);
+INSERT OR IGNORE INTO food (name, description, type, price, restaurant_ID) VALUES ('Zero Sugar Lemons-ade Medium', 'A sweet and sour refreshing drink! With No Sugar! 24 FL. OZ.', 'Beverage', 8.75, 1);
+INSERT OR IGNORE INTO food (name, description, type, price, restaurant_ID) VALUES ('Zero Sugar Lemons-ade Large', 'A sweet and sour refreshing drink! With No Sugar! 32 FL. OZ.', 'Beverage', 10.75, 1);
+INSERT OR IGNORE INTO food (name, description, type, price, restaurant_ID) VALUES ('Limeade Medium', 'A tart and sour refreshing limeade! 24 FL. OZ.', 'Beverage', 8.50, 1);
+INSERT OR IGNORE INTO food (name, description, type, price, restaurant_ID) VALUES ('Philly Cheesesteak 12 in.', 'Sliced sirloin, sauteed onions, and cheese whiz top this Philly Classic.', 'Sandwich', 14.50, 2);
+INSERT OR IGNORE INTO food (name, description, type, price, restaurant_ID) VALUES ('Philly Cheesesteak 24 in.', 'Sliced sirloin, sauteed onions, and cheese whiz top this Philly Classic.', 'Sandwich', 21.50, 2);
+INSERT OR IGNORE INTO food (name, description, type, price, restaurant_ID) VALUES ('Chicken Parm 12 in.', 'Fried Chicken Cutlets, Vodka sauce, and fresh mozzerella cheese and topped with parm.', 'Sandwich', 12.50, 2);
+INSERT OR IGNORE INTO food (name, description, type, price, restaurant_ID) VALUES ('Chicken Parm 24 in.', 'Fried Chicken Cutlets, Vodka sauce, and fresh mozzerella cheese and topped with parm.', 'Sandwich', 20.50, 2);
+INSERT OR IGNORE INTO food (name, description, type, price, restaurant_ID) VALUES ('BLT 12 in.', 'Crispy bacon, seasoned tomatoes, and crispy lettuce, topped with vinegar and oil.', 'Sandwich', 11.50, 2);
+INSERT OR IGNORE INTO food (name, description, type, price, restaurant_ID) VALUES ('BLT 24 in.', 'Crispy bacon, seasoned tomatoes, and crispy lettuce, topped with vinegar and oil.', 'Sandwich', 19.50, 2);
+INSERT OR IGNORE INTO food (name, description, type, price, restaurant_ID) VALUES ('Jakes Special 12 in.', 'Spicy Chicken, grilled onion, lettuce, bacon jam for a sweet spicy savory combo.', 'Sandwich', 13.50, 2);
+INSERT OR IGNORE INTO food (name, description, type, price, restaurant_ID) VALUES ('1 lb Brisket', 'Low and slow smoked brisket with a salt, pepper, and garlic powder bark.', 'Meat', 10.50, 3);
+INSERT OR IGNORE INTO food (name, description, type, price, restaurant_ID) VALUES ('3 lb Brisket', 'Low and slow smoked brisket with a salt, pepper, and garlic powder bark.', 'Meat', 14.50, 3);
+INSERT OR IGNORE INTO food (name, description, type, price, restaurant_ID) VALUES ('5 lb Brisket', 'Low and slow smoked brisket with a salt, pepper, and garlic powder bark.', 'Meat', 17.50, 3);
+INSERT OR IGNORE INTO food (name, description, type, price, restaurant_ID) VALUES ('1 lb Pork Butt', 'Low and slow smoked brisket with a salt, pepper, and garlic powder bark.', 'Meat', 8.50, 3);
+INSERT OR IGNORE INTO food (name, description, type, price, restaurant_ID) VALUES ('3 lb Pork Butt', 'Low and slow smoked brisket with a salt, pepper, and garlic powder bark.', 'Meat', 12.50, 3);
+INSERT OR IGNORE INTO food (name, description, type, price, restaurant_ID) VALUES ('5 lb Pork Butt', 'Low and slow smoked brisket with a salt, pepper, and garlic powder bark.', 'Meat', 15.50, 3);
+INSERT OR IGNORE INTO food (name, description, type, price, restaurant_ID) VALUES ('3 lb BBQ Ribs', 'Smoked Beef Ribs covered with a sweet and tangy sauce.', 'Meat', 11.50, 3);
+INSERT OR IGNORE INTO food (name, description, type, price, restaurant_ID) VALUES ('Tonkotsu Ramen', 'Fresh noodles, pork chasu, marinated soft boiled eggs, bamboo shoots, in a savory tonkotsu broth.', 'Soup', 11.50, 4);
+INSERT OR IGNORE INTO food (name, description, type, price, restaurant_ID) VALUES ('Spicy Tonkotsu Ramen', 'Fresh noodles, pork chasu, marinated soft boiled eggs, bamboo shoots, in a savory tonkotsu broth with spicy oil.', 'Soup', 11.50, 4);
+INSERT OR IGNORE INTO food (name, description, type, price, restaurant_ID) VALUES ('Miso Ramen', 'Fresh noodles, sliced beef, marinated soft boiled eggs, bamboo shoots, in a soft miso broth.', 'Soup', 12.50, 4);
+INSERT OR IGNORE INTO food (name, description, type, price, restaurant_ID) VALUES ('Spicy Miso Ramen', 'Fresh noodles, sliced beef, marinated soft boiled eggs, bamboo shoots, in a soft miso broth with a spicy oil.', 'Soup', 12.50, 4);
+INSERT OR IGNORE INTO food (name, description, type, price, restaurant_ID) VALUES ('Kimchi Ramen', 'Fresh noodles, marinated soft boiled eggs, house made Kimchi, in a savory tonkotsu broth.', 'Soup', 14.50, 4);
+INSERT OR IGNORE INTO food (name, description, type, price, restaurant_ID) VALUES ('Shoyu Ramen', 'Fresh noodles, marinated soft boiled eggs, bamboo shoots, in a rich, umami, soy chicken broth.', 'Soup', 10.50, 4);
+INSERT OR IGNORE INTO food (name, description, type, price, restaurant_ID) VALUES ('Spicy Shoyu Ramen', 'Fresh noodles, marinated soft boiled eggs, bamboo shoots, in a rich, umami, soy chicken broth, with spicy oil.', 'Soup', 10.50, 4);
+INSERT OR IGNORE INTO food (name, description, type, price, restaurant_ID) VALUES ('Country Fried Steak', 'Sirloin Steak breaded and fried, served with a white gravy and your choice of side!', 'Entree', 18.50, 5);
+INSERT OR IGNORE INTO food (name, description, type, price, restaurant_ID) VALUES ('Country Fried Chicken', 'Flattened Chicken breast breaded and fried, served with a white gravy and your choice of side!', 'Entree', 17.50, 5);
+INSERT OR IGNORE INTO food (name, description, type, price, restaurant_ID) VALUES ('Surf and Turf', 'Steak and Shrimp with a garlic butter sauce and your choice of side!', 'Entree', 20.50, 5);
+INSERT OR IGNORE INTO food (name, description, type, price, restaurant_ID) VALUES ('Homemade Cheeseburger', 'Chuck and sirloin ground beef, american cheese, maple bacon, with lettuce, tomato, onion, and pickle.', 'Entree', 18.50, 5);
+INSERT OR IGNORE INTO food (name, description, type, price, restaurant_ID) VALUES ('Fried Chicken Sandwich', 'Deep Fried Chicken Thigh, lettuce, tomato, pickle with your choice of sauce!', 'Entree', 16.50, 5);
+INSERT OR IGNORE INTO food (name, description, type, price, restaurant_ID) VALUES ('Chicken Tenders', '6 large chicken tenders, deep fried and served with a dipping sauce and side of your choice!', 'Entree', 14.50, 5);
+INSERT OR IGNORE INTO food (name, description, type, price, restaurant_ID) VALUES ('Pan Seared Salmon', 'Skin on Salmon seared served with a lemon herb butter sauce, with your choice of side!', 'Entree', 17.50, 5);
+
+--REVIEW 20 COUNT
+INSERT OR IGNORE INTO review(food_ID, member_ID, review_text, rating) VALUES (1, 2, 'Small lemonade was really good! Staff was very nice.', 4);
+INSERT OR IGNORE INTO review(food_ID, member_ID, review_text, rating) VALUES (2, 2, 'Medium lemonade was fantastic!', 5);
+INSERT OR IGNORE INTO review(food_ID, member_ID, review_text, rating) VALUES (3, 3, 'Large lemonade was a bit too sweet.', 2);
+INSERT OR IGNORE INTO review(food_ID, member_ID, review_text, rating) VALUES (4, 4, 'The drink was sooo good!', 4);
+INSERT OR IGNORE INTO review(food_ID, member_ID, review_text, rating) VALUES (5, 5, 'I learned I dont like artificial, but the drink was alright.', 3);
+INSERT OR IGNORE INTO review(food_ID, member_ID, review_text, rating) VALUES (6, 6, 'Such good value, drink is great!', 5);
+INSERT OR IGNORE INTO review(food_ID, member_ID, review_text, rating) VALUES (7, 7, 'I love lime, this drink was awesome.', 4);
+INSERT OR IGNORE INTO review(food_ID, member_ID, review_text, rating) VALUES (8, 8, 'Better than Pats or Ginos!', 4);
+INSERT OR IGNORE INTO review(food_ID, member_ID, review_text, rating) VALUES (9, 9, 'Enough for lunch and dinner, and some for tomorrow!', 5);
+INSERT OR IGNORE INTO review(food_ID, member_ID, review_text, rating) VALUES (10, 9, 'Meatballs were too big.', 2);
+INSERT OR IGNORE INTO review(food_ID, member_ID, review_text, rating) VALUES (11, 2, 'Meatballs were a tad large but this can feed a family of 4.', 3);
+INSERT OR IGNORE INTO review(food_ID, member_ID, review_text, rating) VALUES (12, 10, 'Bacon was so good, really good portion!', 5);
+INSERT OR IGNORE INTO review(food_ID, member_ID, review_text, rating) VALUES (13, 11, 'The lettuce and tomato makes it healthy, right?', 3);
+INSERT OR IGNORE INTO review(food_ID, member_ID, review_text, rating) VALUES (14, 12, 'Jake the makes special is unique, and really good!', 4);
+INSERT OR IGNORE INTO review(food_ID, member_ID, review_text, rating) VALUES (15, 12, 'Portion size was way small for the pice, but good food.', 2);
+INSERT OR IGNORE INTO review(food_ID, member_ID, review_text, rating) VALUES (16, 12, 'Some of the best brisket Ive ever had!', 5);
+INSERT OR IGNORE INTO review(food_ID, member_ID, review_text, rating) VALUES (17, 13, 'Take this home with you and add a side for a great meal at home.', 4);
+INSERT OR IGNORE INTO review(food_ID, member_ID, review_text, rating) VALUES (18, 2, 'Collagen was well rendered, so tender and juicy.', 4);
+INSERT OR IGNORE INTO review(food_ID, member_ID, review_text, rating) VALUES (19, 2, 'They spritz it with a sweet and spicy vinegar, so good!.', 5);
+INSERT OR IGNORE INTO review(food_ID, member_ID, review_text, rating) VALUES (20, 2, 'Great value for the amount and the taste!', 4);
+--FOLLOW 36 COUNT
+INSERT OR IGNORE INTO follow(member_ID, restaurant_ID) VALUES (2,1);
+INSERT OR IGNORE INTO follow(member_ID, restaurant_ID) VALUES (2,2);
+INSERT OR IGNORE INTO follow(member_ID, restaurant_ID) VALUES (2,3);
+INSERT OR IGNORE INTO follow(member_ID, restaurant_ID) VALUES (2,4);
+INSERT OR IGNORE INTO follow(member_ID, restaurant_ID) VALUES (2,5);
+INSERT OR IGNORE INTO follow(member_ID, restaurant_ID) VALUES (3,1);
+INSERT OR IGNORE INTO follow(member_ID, restaurant_ID) VALUES (4,1);
+INSERT OR IGNORE INTO follow(member_ID, restaurant_ID) VALUES (4,2);
+INSERT OR IGNORE INTO follow(member_ID, restaurant_ID) VALUES (4,3);
+INSERT OR IGNORE INTO follow(member_ID, restaurant_ID) VALUES (4,4);
+INSERT OR IGNORE INTO follow(member_ID, restaurant_ID) VALUES (4,5);
+INSERT OR IGNORE INTO follow(member_ID, restaurant_ID) VALUES (5,1);
+INSERT OR IGNORE INTO follow(member_ID, restaurant_ID) VALUES (6,1);
+INSERT OR IGNORE INTO follow(member_ID, restaurant_ID) VALUES (7,1);
+INSERT OR IGNORE INTO follow(member_ID, restaurant_ID) VALUES (8,1);
+INSERT OR IGNORE INTO follow(member_ID, restaurant_ID) VALUES (9,1);
+INSERT OR IGNORE INTO follow(member_ID, restaurant_ID) VALUES (10,1);
+INSERT OR IGNORE INTO follow(member_ID, restaurant_ID) VALUES (10,2);
+INSERT OR IGNORE INTO follow(member_ID, restaurant_ID) VALUES (10,3);
+INSERT OR IGNORE INTO follow(member_ID, restaurant_ID) VALUES (10,4);
+INSERT OR IGNORE INTO follow(member_ID, restaurant_ID) VALUES (11,1);
+INSERT OR IGNORE INTO follow(member_ID, restaurant_ID) VALUES (12,2);
+INSERT OR IGNORE INTO follow(member_ID, restaurant_ID) VALUES (13,2);
+INSERT OR IGNORE INTO follow(member_ID, restaurant_ID) VALUES (14,3);
+INSERT OR IGNORE INTO follow(member_ID, restaurant_ID) VALUES (15,4);
+INSERT OR IGNORE INTO follow(member_ID, restaurant_ID) VALUES (15,5);
+INSERT OR IGNORE INTO follow(member_ID, restaurant_ID) VALUES (15,1);
+INSERT OR IGNORE INTO follow(member_ID, restaurant_ID) VALUES (15,2);
+INSERT OR IGNORE INTO follow(member_ID, restaurant_ID) VALUES (12,4);
+INSERT OR IGNORE INTO follow(member_ID, restaurant_ID) VALUES (12,3);
+INSERT OR IGNORE INTO follow(member_ID, restaurant_ID) VALUES (13,1);
+INSERT OR IGNORE INTO follow(member_ID, restaurant_ID) VALUES (13,3);
+INSERT OR IGNORE INTO follow(member_ID, restaurant_ID) VALUES (13,4);
+INSERT OR IGNORE INTO follow(member_ID, restaurant_ID) VALUES (13,5);
+INSERT OR IGNORE INTO follow(member_ID, restaurant_ID) VALUES (14,4);
+INSERT OR IGNORE INTO follow(member_ID, restaurant_ID) VALUES (14,2);
+--SUBSCRIPTION 4 COUNT
+INSERT OR IGNORE INTO subscription(restaurant_ID, amount) VALUES (1, 35.99);
+INSERT OR IGNORE INTO subscription(restaurant_ID, amount) VALUES (2, 35.99);
+INSERT OR IGNORE INTO subscription(restaurant_ID, amount) VALUES (4, 30.99);
+INSERT OR IGNORE INTO subscription(restaurant_ID, amount) VALUES (5, 30.99);
+
