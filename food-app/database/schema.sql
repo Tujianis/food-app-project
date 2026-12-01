@@ -17,10 +17,10 @@ CREATE TABLE IF NOT EXISTS restaurant(
     description VARCHAR(100) NOT NULL,
     address VARCHAR(200) NOT NULL UNIQUE,
     owner_name VARCHAR(100) NOT NULL,
-    phone VARCHAR(100) NOT NULL UNIQUE,
+    phone VARCHAR(13) NOT NULL UNIQUE,
     email VARCHAR(100) NOT NULL UNIQUE,
-    type VARCHAR(100) NOT NULL,
-    membership FLOAT NOT NULL,
+    type VARCHAR(30) NOT NULL,
+    membership VARCHAR(30) NOT NULL,
     user_ID INTEGER NOT NULL,
     FOREIGN KEY (user_ID) REFERENCES user(user_ID)
 );
