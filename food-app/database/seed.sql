@@ -42,15 +42,15 @@ INSERT OR IGNORE INTO member(name, email, user_ID) VALUES('Branden Mann', 'bmann
 INSERT OR IGNORE INTO member(name, email, user_ID) VALUES('Claude Giroux', 'cgiroux@example.com', 20);
 --RESTAURANT 5 COUNT
 INSERT OR IGNORE INTO restaurant(restaurant_name, description, address, owner_name, phone, email, type, membership, user_id)
-VALUES ('Lemons Drinks', 'Variety drinks available all ages!', '9 Catch Street, Salt Lake City, UT 84112', 'Makai Lemon', '111-111-1111', 'lemondrinks@example.com', 'Beverages' 'Premium', 16 );
+VALUES ('Lemons Drinks', 'Variety drinks available all ages!', '9 Catch Street, Salt Lake City, UT 84112', 'Makai Lemon', '111-111-1111', 'lemondrinks@example.com', 'Beverages', 'Premium', 16 );
 INSERT OR IGNORE INTO restaurant(restaurant_name, description, address, owner_name, phone, email, type, membership, user_id)
-VALUES ('Jakes Sandwiches', 'Delicious Subs, Hoagies, and other Sandwiches', '4 Kick Street, Salt Lake City, UT 84112', 'Jake Elliott', '222-222-2222', 'jakesandwich@example.com', 'Sandwich' 'Premium', 17 );
+VALUES ('Jakes Sandwiches', 'Delicious Subs, Hoagies, and other Sandwiches', '4 Kick Street, Salt Lake City, UT 84112', 'Jake Elliott', '222-222-2222', 'jakesandwich@example.com', 'Sandwich', 'Premium', 17 );
 INSERT OR IGNORE INTO restaurant(restaurant_name, description, address, owner_name, phone, email, type, membership, user_id)
-VALUES ('Jalens Smokehouse', 'Savory and Smokey BBQ', '98 Sack Street, Salt Lake City, UT 84112', 'Jalen Carter', '333-333-3333', 'cartersbbq@example.com', 'Barbeque' 'Basic', 18 );
+VALUES ('Jalens Smokehouse', 'Savory and Smokey BBQ', '98 Sack Street, Salt Lake City, UT 84112', 'Jalen Carter', '333-333-3333', 'cartersbbq@example.com', 'Barbeque', 'Basic', 18 );
 INSERT OR IGNORE INTO restaurant(restaurant_name, description, address, owner_name, phone, email, type, membership, user_id)
-VALUES ('Manns Ramen Shop', 'Japanese and Korean Cuisine', '10 Hold Street, Salt Lake City, UT 84112', 'Braden Mann', '444-444-4444', 'mannramen@example.com', 'Asian' 'Premium', 19 );
+VALUES ('Manns Ramen Shop', 'Japanese and Korean Cuisine', '10 Hold Street, Salt Lake City, UT 84112', 'Braden Mann', '444-444-4444', 'mannramen@example.com', 'Asian', 'Premium', 19 );
 INSERT OR IGNORE INTO restaurant(restaurant_name, description, address, owner_name, phone, email, type, membership, user_id)
-VALUES ('Claudes Roadhause', 'Family food for everyone!', '28 Center Street, Salt Lake City, UT 84112', 'Claude Giroux', '555-555-5555', 'cgroadhouse@example.com', 'Country' 'Premium', 20 );
+VALUES ('Claudes Roadhause', 'Family food for everyone!', '28 Center Street, Salt Lake City, UT 84112', 'Claude Giroux', '555-555-5555', 'cgroadhouse@example.com', 'Country', 'Premium', 20 );
 --FOOD 35 (7 per Restaurant) COUNT
 INSERT OR IGNORE INTO food (name, description, type, price, restaurant_ID) VALUES ('Lemons-ade Small', 'A sweet and sour refreshing drink! 16 FL. OZ.', 'Beverage', 6.50, 1);
 INSERT OR IGNORE INTO food (name, description, type, price, restaurant_ID) VALUES ('Lemons-ade Medium', 'A sweet and sour refreshing drink! 24 FL. OZ.', 'Beverage', 8.50, 1);
