@@ -200,4 +200,84 @@ function getSubscriptionRevenue($pdo){
     $totalAmount = $stmt->fetch();
     return $totalAmount;
 }
+
+// Browse queries used by the public restaurant and food pages.
+// Keeping these here gives the page files small, focused responsibilities and
+// ensures all values that come from the URL are bound parameters.
+function getPopularRestaurants($pdo, $limit = null) {
+    $sql = 'SELECT r.restaurant_ID, r.restaurant_name, r.address,
+                   AVG(rv.rating) AS average_rating,
+                   COUNT(DISTINCT fl.follow_ID) AS follower_count
+            FROM restaurant r
+            LEFT JOIN food f ON f.restaurant_ID = r.restaurant_ID
+            LEFT JOIN review rv ON rv.food_ID = f.food_ID
+            LEFT JOIN follow fl ON fl.restaurant_ID = r.restaurant_ID
+            GROUP BY r.restaurant_ID, r.restaurant_name, r.address
+            ORDER BY average_rating IS NULL, average_rating DESC,
+                     follower_count DESC, r.restaurant_name ASC';
+
+    if ($limit !== null) {
+        $sql .= ' LIMIT ' . max(1, min((int)$limit, 50));
+    }
+    return $pdo->query($sql)->fetchAll();
+}
+
+function getRestaurantBrowseDetails($pdo, $restaurantId) {
+    $stmt = $pdo->prepare(
+        'SELECT r.restaurant_ID, r.restaurant_name, r.description, r.address,
+                r.type, r.phone, r.email,
+                AVG(rv.rating) AS average_rating,
+                COUNT(DISTINCT fl.follow_ID) AS follower_count
+         FROM restaurant r
+         LEFT JOIN food f ON f.restaurant_ID = r.restaurant_ID
+         LEFT JOIN review rv ON rv.food_ID = f.food_ID
+         LEFT JOIN follow fl ON fl.restaurant_ID = r.restaurant_ID
+         WHERE r.restaurant_ID = ?
+         GROUP BY r.restaurant_ID, r.restaurant_name, r.description, r.address,
+                  r.type, r.phone, r.email'
+    );
+    $stmt->execute([(int)$restaurantId]);
+    return $stmt->fetch();
+}
+
+function getRestaurantFoodsWithRatings($pdo, $restaurantId) {
+    $stmt = $pdo->prepare(
+        'SELECT f.food_ID, f.name, f.description, f.price,
+                AVG(rv.rating) AS average_rating
+         FROM food f
+         LEFT JOIN review rv ON rv.food_ID = f.food_ID
+         WHERE f.restaurant_ID = ?
+         GROUP BY f.food_ID, f.name, f.description, f.price
+         ORDER BY f.name ASC'
+    );
+    $stmt->execute([(int)$restaurantId]);
+    return $stmt->fetchAll();
+}
+
+function getFoodBrowseDetails($pdo, $foodId) {
+    $stmt = $pdo->prepare(
+        'SELECT f.food_ID, f.restaurant_ID, f.name, f.description, f.type, f.price,
+                r.restaurant_name, AVG(rv.rating) AS average_rating
+         FROM food f
+         INNER JOIN restaurant r ON r.restaurant_ID = f.restaurant_ID
+         LEFT JOIN review rv ON rv.food_ID = f.food_ID
+         WHERE f.food_ID = ?
+         GROUP BY f.food_ID, f.restaurant_ID, f.name, f.description, f.type, f.price,
+                  r.restaurant_name'
+    );
+    $stmt->execute([(int)$foodId]);
+    return $stmt->fetch();
+}
+
+function getFoodReviewsWithMembers($pdo, $foodId) {
+    $stmt = $pdo->prepare(
+        'SELECT rv.review_ID, rv.review_text, rv.rating, rv.date, m.name AS member_name
+         FROM review rv
+         INNER JOIN member m ON m.member_ID = rv.member_ID
+         WHERE rv.food_ID = ?
+         ORDER BY rv.date DESC, rv.review_ID DESC'
+    );
+    $stmt->execute([(int)$foodId]);
+    return $stmt->fetchAll();
+}
 ?>

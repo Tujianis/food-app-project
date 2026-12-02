@@ -1,19 +1,34 @@
 <?php
 $basePath = '..';
+require_once __DIR__ . '/../includes/db.php';
+
+$foodId = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
+if (!$foodId) {
+  http_response_code(404);
+  exit('Food item not found.');
+}
+
+$pdo = openDatabase();
+$food = getFoodBrowseDetails($pdo, $foodId);
+if (!$food) {
+  http_response_code(404);
+  exit('Food item not found.');
+}
+$reviews = getFoodReviewsWithMembers($pdo, $foodId);
 require_once __DIR__ . '/../includes/header.php';
 ?>
 
     <div style="margin-bottom: 2rem;">
-      <a href="../restaurant/restaurant-detail.php" class="btn btn-secondary" style="margin-bottom: 1rem; display: inline-block;">&larr; Back to Restaurant</a>
+      <a href="../restaurant/restaurant-detail.php?id=<?= (int)$food['restaurant_ID'] ?>" class="btn btn-secondary" style="margin-bottom: 1rem; display: inline-block;">&larr; Back to Restaurant</a>
       
       <!-- Food Item Header Info -->
       <div style="display: flex; justify-content: space-between; align-items: flex-start;">
         <div>
-          <h2>Garlic Shrimp</h2>
-          <p style="color: var(--text-muted);">Restaurant: Island Grill</p>
-          <p style="font-size: 1.1rem; font-weight: bold; color: var(--primary-color); margin-top: 0.3rem;">$18.00</p>
-          <p style="margin-top: 0.5rem;">Description: Garlic Shrimp with Butter</p>
-          <p style="margin-top: 0.3rem;">Average Rating: <strong>4.9 / 5</strong></p>
+          <h2><?= escapeHtml($food['name']) ?></h2>
+          <p style="color: var(--text-muted);">Restaurant: <?= escapeHtml($food['restaurant_name']) ?></p>
+          <p style="font-size: 1.1rem; font-weight: bold; color: var(--primary-color); margin-top: 0.3rem;">$<?= number_format((float)$food['price'], 2) ?></p>
+          <p style="margin-top: 0.5rem;">Description: <?= escapeHtml($food['description']) ?></p>
+          <p style="margin-top: 0.3rem;">Average Rating: <strong><?= $food['average_rating'] === null ? 'No ratings yet' : number_format((float)$food['average_rating'], 1) . ' / 5' ?></strong></p>
         </div>
       </div>
     </div>
@@ -21,32 +36,22 @@ require_once __DIR__ . '/../includes/header.php';
     <!-- Section: Reviews for this Food Item -->
     <section style="margin-top: 3rem;">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
-      <h3>Reviews for Garlic Shrimp</h3> 
-      <a href="../review/review-add.php" class="btn">+ Write a Review</a>
+      <h3>Reviews for <?= escapeHtml($food['name']) ?></h3> 
+      <a href="../review/review-add.php?food_id=<?= (int)$food['food_ID'] ?>" class="btn">+ Write a Review</a>
       </div>  
-      <div class="card" style="margin-top: 1rem;">
-        <div style="display: flex; justify-content: space-between;">
-          <strong>Sarah Brown</strong>
-          <span style="color: var(--text-muted); font-size: 0.85rem;">November 2, 2026</span>
+      <?php foreach ($reviews as $review): ?>
+        <div class="card" style="margin-top: 1rem;">
+          <div style="display: flex; justify-content: space-between;">
+            <strong><?= escapeHtml($review['member_name']) ?></strong>
+            <span style="color: var(--text-muted); font-size: 0.85rem;"><?= escapeHtml(date('F j, Y', strtotime($review['date']))) ?></span>
+          </div>
+          <p style="color: var(--primary-color); margin: 0.3rem 0;">Rating: <?= (int)$review['rating'] ?>/5</p>
+          <p style="margin-bottom: 1rem;">&ldquo;<?= escapeHtml($review['review_text']) ?>&rdquo;</p>
         </div>
-        <p style="color: var(--primary-color); margin: 0.3rem 0;">Rating: 5/5</p>
-        <p style="margin-bottom: 1rem;">"The shrimp was delicious, I would definitely order again!"</p>
-        <div class="actions">
-         
-        </div>
-      </div>
-
-      <div class="card" style="margin-top: 1rem;">
-        <div style="display: flex; justify-content: space-between;">
-          <strong>Devin Baker</strong>
-          <span style="color: var(--text-muted); font-size: 0.85rem;">November 3, 2026</span>
-        </div>
-        <p style="color: var(--primary-color); margin: 0.3rem 0;">Rating: 4/5</p>
-        <p style="margin-bottom: 1rem;">"Great flavor, small portion"</p>
-        <div class="actions">
-
-        </div>
-      </div>
+      <?php endforeach; ?>
+      <?php if (!$reviews): ?>
+        <p>No reviews have been posted for this food item yet.</p>
+      <?php endif; ?>
     </section>
 
 <?php require_once __DIR__ . '/../includes/footer.php'; ?>
