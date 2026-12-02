@@ -1,9 +1,8 @@
 <?php
-$basePath = '..';
-require_once __DIR__ . '/../includes/header.php';
-?>
+require_once dirname(__DIR__).'/includes/header.php';
+require_once dirname(__DIR__).'/includes/nav.php';
 
-  <main class="container">
+?>
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
       <h2>Food Items</h2>
       <a href="food-add.php" class="btn">+ Add Food Item</a>
@@ -57,4 +56,4 @@ require_once __DIR__ . '/../includes/header.php';
   </main>
 </body>
 
-<?php require_once __DIR__ . '/../includes/footer.php'; ?>
+<?php require_once dirname(__DIR__).'/includes/footer.php'; ?>

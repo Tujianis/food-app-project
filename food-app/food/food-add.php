@@ -1,17 +1,7 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Add New Food Item - FoodieFind</title>
-  <link rel="stylesheet" href="../css/styles.css">
-</head>
-<body>
-  <header>
-    <a href="../home.php" class="logo">FoodieFind</a>
-  </header>
-
-  <main class="container" style="max-width: 600px;">
+<?php
+require_once dirname(__DIR__).'/includes/header.php';
+require_once dirname(__DIR__).'/includes/nav.php';
+?>
     <h2>Add New Food Item</h2>
     
     <form action="food-item.php" method="POST" enctype="multipart/form-data" style="margin-top: 1.5rem;">
@@ -45,6 +35,4 @@
         <a href="../restaurant/restaurant-detail.php" class="btn btn-secondary">Cancel</a>
       </div>
     </form>
-  </main>
-</body>
-</html>
+<?require_once dirname(__DIR__).'/includes/footer.php'?>;

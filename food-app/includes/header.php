@@ -1,18 +1,11 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
   <title>FoodieFind</title>
-  <link rel="stylesheet" href="<?= $basePath ?? '.' ?>/css/styles.css">
 </head>
 <body>
-  <header>
-    <a href="<?= $basePath ?? '.' ?>/home.php" class="logo">FoodieFind</a>
-    <nav>
-      <a href="<?= $basePath ?? '.' ?>/home.php">Home</a>
-      <a href="<?= $basePath ?? '.' ?>/member/myreviews.php">My reviews</a>
-      <a href="<?= $basePath ?? '.' ?>/logout.php">Logout</a>
-    </nav>
-  </header>
-  <main class="container">
+  <main class="container" style="max-width: 600px;>

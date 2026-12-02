@@ -13,20 +13,10 @@ if (!$food) {
   http_response_code(404);
   exit('Food item not found.');
 }
-?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Update Food Item - FoodieFind</title>
-  <link rel="stylesheet" href="../css/styles.css">
-</head>
-<body>
-  <header>
-    <a href="../home.php" class="logo">FoodieFind</a>
-  </header>
 
+require_once dirname(__DIR__).'/includes/header.php';
+require_once dirname(__DIR__).'/includes/nav.php';
+?>
   <main class="container" style="max-width: 600px;">
     <h2>Update Food Item</h2>
     
@@ -63,6 +53,4 @@ if (!$food) {
         <a href="../restaurant/restaurant-detail.php?id=<?= (int)$food['restaurant_ID'] ?>" class="btn btn-secondary">Cancel</a>
       </div>
     </form>
-  </main>
-</body>
-</html>
+<? require_once dirname(__DIR__).'/includes/footer.php'?>;

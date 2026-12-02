@@ -1,5 +1,4 @@
 <?php
-$basePath = '..';
 require_once __DIR__ . '/../includes/db.php';
 
 $restaurantId = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
@@ -15,7 +14,8 @@ if (!$restaurant) {
   exit('Restaurant not found.');
 }
 $foods = getRestaurantFoodsWithRatings($pdo, $restaurantId);
-require_once __DIR__ . '/../includes/header.php';
+require_once dirname(__DIR__).'/includes/header.php';
+require_once dirname(__DIR__).'/includes/nav.php';
 ?>
 
     <div style="margin-bottom: 2rem;">
@@ -79,4 +79,4 @@ require_once __DIR__ . '/../includes/header.php';
       </table>
     </section>
 
-<?php require_once __DIR__ . '/../includes/footer.php'; ?>
+<?php require_once dirname(__DIR__).'/includes/footer.php'; ?>
