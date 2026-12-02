@@ -9,7 +9,7 @@ CREATE TABLE IF NOT EXISTS member(
     name VARCHAR(100) NOT NULL,
     email VARCHAR(100) NOT NULL UNIQUE,
     user_ID INTEGER NOT NULL UNIQUE,
-    FOREIGN KEY (user_ID) REFERENCES user(user_ID)
+    FOREIGN KEY (user_ID) REFERENCES user(user_ID) ON DELETE CASCADE
 );
 CREATE TABLE IF NOT EXISTS restaurant(
     restaurant_ID INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -22,7 +22,7 @@ CREATE TABLE IF NOT EXISTS restaurant(
     type VARCHAR(30) NOT NULL,
     membership VARCHAR(30) NOT NULL,
     user_ID INTEGER NOT NULL,
-    FOREIGN KEY (user_ID) REFERENCES user(user_ID)
+    FOREIGN KEY (user_ID) REFERENCES user(user_ID) ON DELETE CASCADE
 );
 CREATE TABLE IF NOT EXISTS food(
     food_ID INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -31,7 +31,7 @@ CREATE TABLE IF NOT EXISTS food(
     type VARCHAR(100) NOT NULL,
     price FLOAT NOT NULL,
     restaurant_ID INTEGER NOT NULL,
-    FOREIGN KEY (restaurant_ID) REFERENCES restaurant(restaurant_ID)
+    FOREIGN KEY (restaurant_ID) REFERENCES restaurant(restaurant_ID) ON DELETE CASCADE
 );
 
 CREATE TABLE IF NOT EXISTS review(
@@ -41,20 +41,20 @@ CREATE TABLE IF NOT EXISTS review(
     review_text VARCHAR(100) NOT NULL,
     rating TINYINT NOT NULL,
     date DATE DEFAULT CURRENT_DATE,
-    FOREIGN KEY (food_ID) REFERENCES food(food_id),
-    FOREIGN KEY (member_ID) REFERENCES member(member_ID)
+    FOREIGN KEY (food_ID) REFERENCES food(food_id) ON DELETE CASCADE,
+    FOREIGN KEY (member_ID) REFERENCES member(member_ID) ON DELETE CASCADE
 );
 CREATE TABLE IF NOT EXISTS subscription(
     fee_ID INTEGER PRIMARY KEY AUTOINCREMENT,
     restaurant_ID INTEGER NOT NULL UNIQUE,
     date DATE DEFAULT CURRENT_DATE,
     amount FLOAT NOT NULL,
-    FOREIGN KEY (restaurant_ID) REFERENCES restaurant(restaurant_ID)
+    FOREIGN KEY (restaurant_ID) REFERENCES restaurant(restaurant_ID) ON DELETE CASCADE
 );
 CREATE TABLE IF NOT EXISTS follow(
     follow_ID INTEGER PRIMARY KEY AUTOINCREMENT,
     member_ID INTEGER NOT NULL,
     restaurant_ID INTEGER NOT NULL,
-    FOREIGN KEY (member_ID) REFERENCES member(member_ID),
-    FOREIGN KEY (restaurant_ID) REFERENCES restaurant(restaurant_ID)
+    FOREIGN KEY (member_ID) REFERENCES member(member_ID) ON DELETE CASCADE,
+    FOREIGN KEY (restaurant_ID) REFERENCES restaurant(restaurant_ID) ON DELETE CASCADE
 );

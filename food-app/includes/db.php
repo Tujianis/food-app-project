@@ -6,7 +6,7 @@ function escapeHtml($v) {
 
 function openDatabase($path = null) {
     if ($path === null) {
-        $path = dirname(__DIR__) . '/database/rewards.db';
+        $path = dirname(__DIR__).'/database/application.db';
     }
     $pdo = new PDO('sqlite:' . $path);
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
@@ -28,8 +28,9 @@ function updateUser($pdo, $id, $data) {
     return $stmt->rowCount()===1;
 }
 function viewUser($pdo, $id){
-    $stmt = $pdo->prepare('SELECT username, role FROM user WHERE user_ID=?');
-    $user = $stmt->execute([$id])
+    $stmt = $pdo->prepare('SELECT username, role, user_ID FROM user WHERE user_ID=?');
+    $stmt->execute([$id]);
+    $user = $stmt->fetch();
     return $user;
 }
 function deleteUser($pdo, $id){
@@ -50,7 +51,8 @@ function updateMember($pdo, $id, $data) {
 }
 function viewMember($pdo, $id){
     $stmt = $pdo->prepare('SELECT name, email FROM member WHERE member_ID=?');
-    $member = $stmt->execute([$id])
+    $stmt->execute([$id]);
+    $member = $stmt->fetch();
     return $member;
 }
 function deleteMember($pdo, $id){
@@ -60,7 +62,8 @@ function deleteMember($pdo, $id){
 }
 function selectMemberUserInfo($pdo, $id){
     $stmt = $pdo->prepare('SELECT user.username, user.role, member.name, member.email FROM member INNER JOIN user ON user.user_ID = member.user_ID WHERE member.member_ID=?');
-    $memberInfo = $stmt->execute(['$id']);
+    $stmt->execute(['$id']);
+    $memberInfo = $stmt->fetch();
     return $memberInfo;
 }
 //RESTAURANT
@@ -76,7 +79,8 @@ function updateRestaurant($pdo, $id, $data) {
 }
 function viewRestaurant($pdo, $id){
     $stmt = $pdo->prepare('SELECT restaurant_name, description, address, owner_name, phone, email, type, membership FROM restaurant WHERE restaurant_ID=?');
-    $restaurant = $stmt->execute([$id])
+    $stmt->execute([$id]);
+    $restaurant = $stmt->fetch();
     return $restaurant;
 }
 function deleteRestaurant($pdo, $id){
@@ -86,7 +90,8 @@ function deleteRestaurant($pdo, $id){
 }
 function getAverageRestaurantFoodRating($pdo, $id){
     $stmt = $pdo->prepare('SELECT AVG(review.rating) FROM review INNER JOIN food ON review.food_ID = food.food_ID  WHERE food.restaurant_ID=?'); //JOIN
-    $avgRating = $stmt->execute([$id]);
+    $stmt->execute([$id]);
+    $avgRating = $stmt->fetch();
     return $avgRating;
 }
 //FOOD
@@ -102,7 +107,8 @@ function updateFood($pdo, $id, $data) {
 }
 function viewFood($pdo, $id){
     $stmt = $pdo->prepare('SELECT name, description, type, price FROM food WHERE food_ID=?');
-    $food = $stmt->execute([$id])
+    $stmt->execute([$id]);
+    $food = $stmt->fetch();
     return $food;
 }
 function deleteFood($pdo, $id){
@@ -112,12 +118,14 @@ function deleteFood($pdo, $id){
 }
 function getAllRestaurantFood($pdo, $id){
     $stmt = $pdo->prepare('SELECT * FROM food WHERE restaurant_ID=?');
-    $foodItems = $stmt->execute([$id]);
+    $stmt->execute([$id]);
+    $foodItems = $stmt->fetchAll();
     return $foodItems;
 }
 function getFoodRating($pdo, $id){
     $stmt = $pdo->prepare('SELECT AVG(rating) as average_rating FROM food WHERE food_ID=?');
-    $avg = $stmt->execute([$id]);
+    $stmt->execute([$id]);
+    $avg = $stmt->fetch();
     return $avg;
 }
 //REVIEW
@@ -128,12 +136,13 @@ function createReview($pdo, $data) {
 }
 function updateReview($pdo, $id, $data) {
     $stmt=$pdo->prepare('UPDATE review SET review_text=? rating=? WHERE review_ID=?) VALUES(?,?,?)');
-    $stmt->execute([$data['review_text'], $data['rating'] $id]);
+    $stmt->execute([$data['review_text'], $data['rating'], $id]);
     return $stmt->rowCount()===1;
 }
 function viewReview($pdo, $id){
     $stmt = $pdo->prepare('SELECT review_text, rating FROM review WHERE review_ID=?');
-    $review = $stmt->execute([$id])
+    $stmt->execute([$id]);
+    $review = $stmt->fetch();
     return $review;
 }
 function deleteReview($pdo, $id){
@@ -143,13 +152,15 @@ function deleteReview($pdo, $id){
 }
 function getMemberReviews($pdo, $id){
     $stmt = $pdo->prepare('SELECT * FROM review WHERE member_ID=?');
-    $memberReviews = $stmt->execute([$id]);
-    return $memberReviews
+    $stmt->execute([$id]);
+    $memberReviews = $stmt->fetchAll();
+    return $memberReviews;
 }
 function getFoodReviews($pdo, $id){
     $stmt = $pdo->prepare('SELECT * FROM review WHERE food_ID=?');
-    $memberReviews = $stmt->execute([$id]);
-    return $memberReviews
+    $stmt->execute([$id]);
+    $foodReviews = $stmt->fetchAll();
+    return $foodReviews;
 }
 //FOLLOW
 function createFollow($pdo, $data) {
@@ -165,11 +176,12 @@ function deleteFollow($pdo, $id){
 function getRestaurantFollowCount($pdo, $id){
     $stmt = $pdo->prepare('SELECT COUNT(follow_ID) as followCount FROM follow WHERE restauraunt_ID=?');
     $followCount = $stmt->execute(['$id']);
-    return $followCount
+    return $followCount;
 }
 function getUserFollows($pdo, $id){
     $stmt = $pdo->prepare('SELECT restauraunt_ID FROM follow WHERE member_ID=?');
-    $follows = $stmt->execute([$id]);
+    $stmt->execute([$id]);
+    $userFollows = $stmt->fetchAll();
 }
 //SUBSCRIPTION
 function createSubscription($pdo, $data) {
@@ -184,7 +196,8 @@ function deleteSubscription($pdo, $id){
 }
 function getSubscriptionRevenue($pdo){
     $stmt = $pdo->prepare('SELECT SUM(amount) AS totalAmount FROM subscription');
-    $totalAmount = $stmt->execute();
+    $stmt->execute();
+    $totalAmount = $stmt->fetch();
     return $totalAmount;
 }
 ?>
