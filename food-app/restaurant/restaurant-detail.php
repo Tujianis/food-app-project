@@ -1,7 +1,10 @@
-<?php require_once 'includes/header.php'; ?>
+<?php
+$basePath = '..';
+require_once __DIR__ . '/../includes/header.php';
+?>
 
     <div style="margin-bottom: 2rem;">
-      <a href="home.php" class="btn btn-secondary" style="margin-bottom: 1rem; display: inline-block;">&larr; Back to Home</a>
+      <a href="../home.php" class="btn btn-secondary" style="margin-bottom: 1rem; display: inline-block;">&larr; Back to Home</a>
       <div style="display: flex; justify-content: space-between; align-items: flex-start;">
         <div>
           <h2>Ocean Cafe</h2>
@@ -10,7 +13,7 @@
         </div>
         <div>
           <button class="btn" style="margin-right: 0.5rem;">Follow Restaurant</button>
-          <a href="food-add.php" class="btn">+ Add Food Item</a>
+          <a href="../food/food-add.php" class="btn">+ Add Food Item</a>
         </div>
       </div>
     </div>
@@ -18,7 +21,7 @@
     <section style="margin-top: 2rem;">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
         <h3>Available Food Items</h3>
-        <a href="review-add.php" class="btn">+ Write a Review</a>
+        <a href="../review/review-add.php" class="btn">+ Write a Review</a>
       </div>
       <table>
         <thead>
@@ -31,9 +34,9 @@
           </tr>
         </thead>
         <tbody>
-          <tr style="cursor: pointer;" onclick="window.location.href='food-detail.php'">
+          <tr style="cursor: pointer;" onclick="window.location.href='../food/food-detail.php'">
             <td>
-              <a href="food-detail.php" style="text-decoration: underline; color: var(--primary-color); font-weight: 600;">
+              <a href="../food/food-detail.php" style="text-decoration: underline; color: var(--primary-color); font-weight: 600;">
                 Garlic Shrimp
               </a>
             </td>
@@ -41,13 +44,13 @@
             <td>$18.00</td>
             <td>4.9/5</td>
             <td class="actions" onclick="event.stopPropagation();">
-              <a href="food-edit.php" class="btn" style="padding: 0.3rem 0.6rem; font-size: 0.85rem;">Edit</a>
+              <a href="../food/food-edit.php" class="btn" style="padding: 0.3rem 0.6rem; font-size: 0.85rem;">Edit</a>
               <button class="btn btn-danger" style="padding: 0.3rem 0.6rem; font-size: 0.85rem;">Delete</button>
             </td>
           </tr>
-          <tr style="cursor: pointer;" onclick="window.location.href='food-detail.php'">
+          <tr style="cursor: pointer;" onclick="window.location.href='../food/food-detail.php'">
             <td>
-              <a href="food-detail.php" style="text-decoration:  underline; color: var(--primary-color); font-weight: 600;">
+              <a href="../food/food-detail.php" style="text-decoration:  underline; color: var(--primary-color); font-weight: 600;">
                 Chicken Katsu
               </a>
             </td>
@@ -55,7 +58,7 @@
             <td>$15.00</td>
             <td>4.7/5</td>
             <td class="actions" onclick="event.stopPropagation();">
-              <a href="food-edit.php" class="btn" style="padding: 0.3rem 0.6rem; font-size: 0.85rem;">Edit</a>
+              <a href="../food/food-edit.php" class="btn" style="padding: 0.3rem 0.6rem; font-size: 0.85rem;">Edit</a>
               <button class="btn btn-danger" style="padding: 0.3rem 0.6rem; font-size: 0.85rem;">Delete</button>
             </td>
           </tr>
@@ -63,4 +66,4 @@
       </table>
     </section>
 
-<?php require_once 'includes/footer.php'; ?>
+<?php require_once __DIR__ . '/../includes/footer.php'; ?>

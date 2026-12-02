@@ -4,17 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Write a Review - FoodieFind</title>
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="../css/styles.css">
 </head>
 <body>
   <header>
-    <a href="home.php" class="logo">FoodieFind</a>
+    <a href="../home.php" class="logo">FoodieFind</a>
   </header>
 
   <main class="container" style="max-width: 600px;">
     <h2>Write a Review</h2>
     
-    <form action="food-detail.php" method="POST" style="margin-top: 1.5rem;">
+    <form action="../food/food-detail.php" method="POST" style="margin-top: 1.5rem;">
         
     <div class="form-group">
         <label for="restName">Restaurant</label>
@@ -54,7 +54,7 @@
 
       <div class="actions" style="margin-top: 2rem;">
         <button type="submit" class="btn">Submit Review</button>
-        <a href="restaurant-detail.php" class="btn btn-secondary">Cancel</a>
+        <a href="../restaurant/restaurant-detail.php" class="btn btn-secondary">Cancel</a>
       </div>
     </form>
   </main>

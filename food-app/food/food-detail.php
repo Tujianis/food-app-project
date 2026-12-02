@@ -1,7 +1,10 @@
-<?php require_once 'includes/header.php'; ?>
+<?php
+$basePath = '..';
+require_once __DIR__ . '/../includes/header.php';
+?>
 
     <div style="margin-bottom: 2rem;">
-      <a href="restaurant-detail.php" class="btn btn-secondary" style="margin-bottom: 1rem; display: inline-block;">&larr; Back to Restaurant</a>
+      <a href="../restaurant/restaurant-detail.php" class="btn btn-secondary" style="margin-bottom: 1rem; display: inline-block;">&larr; Back to Restaurant</a>
       
       <!-- Food Item Header Info -->
       <div style="display: flex; justify-content: space-between; align-items: flex-start;">
@@ -19,7 +22,7 @@
     <section style="margin-top: 3rem;">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
       <h3>Reviews for Garlic Shrimp</h3> 
-      <a href="review-add.php" class="btn">+ Write a Review</a>
+      <a href="../review/review-add.php" class="btn">+ Write a Review</a>
       </div>  
       <div class="card" style="margin-top: 1rem;">
         <div style="display: flex; justify-content: space-between;">
@@ -46,4 +49,4 @@
       </div>
     </section>
 
-<?php require_once 'includes/footer.php'; ?>
+<?php require_once __DIR__ . '/../includes/footer.php'; ?>

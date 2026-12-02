@@ -1,4 +1,7 @@
-<?php require_once 'includes/header.php'; ?>
+<?php
+$basePath = '..';
+require_once __DIR__ . '/../includes/header.php';
+?>
 
   <main class="container">
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
@@ -54,4 +57,4 @@
   </main>
 </body>
 
-<?php require_once 'includes/footer.php'; ?>
+<?php require_once __DIR__ . '/../includes/footer.php'; ?>

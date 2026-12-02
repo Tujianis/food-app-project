@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Add New Food Item - FoodieFind</title>
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="../css/styles.css">
 </head>
 <body>
   <header>
-    <a href="home.php" class="logo">FoodieFind</a>
+    <a href="../home.php" class="logo">FoodieFind</a>
   </header>
 
   <main class="container" style="max-width: 600px;">
@@ -42,7 +42,7 @@
 
       <div class="actions" style="margin-top: 2rem;">
         <button type="submit" class="btn">Save Food Item</button>
-        <a href="restaurant-detail.php" class="btn btn-secondary">Cancel</a>
+        <a href="../restaurant/restaurant-detail.php" class="btn btn-secondary">Cancel</a>
       </div>
     </form>
   </main>
