@@ -31,6 +31,4 @@ require_once dirname(__DIR__).'/includes/nav.php';
         <a href="../member/myreviews.php" class="btn btn-secondary">Cancel</a>
       </div>
     </form>
-  </main>
-</body>
-</html>
+<?php require_once dirname(__DIR__).'/includes/footer.php';?>
