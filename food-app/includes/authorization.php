@@ -8,6 +8,25 @@ function requireRole($user, $allowedRoles) {
         }
 }
 
+// A restaurant owner is the user whose user_ID is stored on that restaurant.
+// Admins may manage every restaurant.
+function canManageRestaurant($pdo, $user, $restaurantId) {
+    if ($user['role'] === 'Admin') {
+        return true;
+    }
+
+    $stmt = $pdo->prepare('SELECT 1 FROM restaurant WHERE restaurant_ID = ? AND user_ID = ?');
+    $stmt->execute([(int)$restaurantId, (int)$user['user_ID']]);
+    return (bool)$stmt->fetchColumn();
+}
+
+function requireRestaurantManager($pdo, $user, $restaurantId) {
+    if (!canManageRestaurant($pdo, $user, $restaurantId)) {
+        http_response_code(403);
+        exit('You are not authorized to manage this restaurant.');
+    }
+}
+
 function verifyCsrfToken() {
     if (session_status() === PHP_SESSION_NONE) {
         session_start();

@@ -1,5 +1,7 @@
 <?php
 require_once __DIR__ . '/../includes/db.php';
+require_once __DIR__ . '/../includes/auth.php';
+require_once __DIR__ . '/../includes/authorization.php';
 
 $restaurantId = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
 if (!$restaurantId) {
@@ -8,12 +10,14 @@ if (!$restaurantId) {
 }
 
 $pdo = openDatabase();
+$user = requireLogin($pdo);
 $restaurant = getRestaurantBrowseDetails($pdo, $restaurantId);
 if (!$restaurant) {
   http_response_code(404);
   exit('Restaurant not found.');
 }
 $foods = getRestaurantFoodsWithRatings($pdo, $restaurantId);
+$canManageRestaurant = canManageRestaurant($pdo, $user, $restaurantId);
 require_once dirname(__DIR__).'/includes/header.php';
 require_once dirname(__DIR__).'/includes/nav.php';
 ?>
@@ -29,8 +33,10 @@ require_once dirname(__DIR__).'/includes/nav.php';
         </div>
         <div>
           <button class="btn" style="margin-right: 0.5rem;">Follow Restaurant</button>
+          <?php if ($canManageRestaurant): ?>
           <a href="../food/food-add.php?restaurant_id=<?= (int)$restaurant['restaurant_ID'] ?>" class="btn">+ Add Food Item</a>
           <a class="btn btn-primary" href="restaurant-delete.php?restaurant_ID=<?=$restaurantId?>">Delete Restaurant</a> 
+          <?php endif; ?>
         </div>
       </div>
     </div>
@@ -46,7 +52,7 @@ require_once dirname(__DIR__).'/includes/nav.php';
           <col class="food-description-column">
           <col class="food-price-column">
           <col class="food-rating-column">
-          <col class="food-actions-column">
+          <?php if ($canManageRestaurant): ?><col class="food-actions-column"><?php endif; ?>
         </colgroup>
         <thead>
           <tr>
@@ -54,7 +60,7 @@ require_once dirname(__DIR__).'/includes/nav.php';
             <th>Description</th>
             <th>Price</th>
             <th>Rating</th>
-            <th>Actions (Owner)</th>
+            <?php if ($canManageRestaurant): ?><th>Actions (Owner)</th><?php endif; ?>
           </tr>
         </thead>
         <tbody>
@@ -65,16 +71,16 @@ require_once dirname(__DIR__).'/includes/nav.php';
               <td><?= escapeHtml($food['description']) ?></td>
               <td>$<?= number_format((float)$food['price'], 2) ?></td>
               <td><?= $food['average_rating'] === null ? 'No ratings yet' : number_format((float)$food['average_rating'], 1) . '/5' ?></td>
-              <td onclick="event.stopPropagation();">
+              <?php if ($canManageRestaurant): ?><td onclick="event.stopPropagation();">
                 <div class="table-actions">
                   <a href="../food/food-edit.php?id=<?= (int)$food['food_ID'] ?>" class="btn table-action-btn">Edit</a>
-                  <button class="btn btn-danger table-action-btn">Delete</button>
+                  <a href="../food/food-delete.php?id=<?= (int)$food['food_ID'] ?>" class="btn btn-danger table-action-btn">Delete</a>
                 </div>
-              </td>
+              </td><?php endif; ?>
             </tr>
           <?php endforeach; ?>
           <?php if (!$foods): ?>
-            <tr><td colspan="5">No food items have been added yet.</td></tr>
+            <tr><td colspan="<?= $canManageRestaurant ? 5 : 4 ?>">No food items have been added yet.</td></tr>
           <?php endif; ?>
         </tbody>
       </table>

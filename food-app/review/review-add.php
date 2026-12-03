@@ -6,10 +6,9 @@ require_once __DIR__ . '/../includes/authorization.php';
 $pdo = openDatabase();
 $user = requireLogin($pdo);
 
-requireRole($user, array('user'));
-if (!verifyCsrfToken()) {
+if ($user['role'] !== 'user') {
     http_response_code(403);
-    exit('You are not authorized to delete this review.');
+    exit('This page is available to members only.');
 }
 
 $memberId = getMemberIdForUser($pdo, $user['user_ID']);
@@ -19,6 +18,15 @@ if ($memberId === null) {
 }
 
 $lockedRestaurantId = filter_input(INPUT_GET, 'restaurant_id', FILTER_VALIDATE_INT) ?: null;
+$preselectedFoodId = filter_input(INPUT_GET, 'food_id', FILTER_VALIDATE_INT) ?: null;
+$preselectedFood = $preselectedFoodId ? getFoodBrowseDetails($pdo, $preselectedFoodId) : null;
+if ($preselectedFoodId && !$preselectedFood) {
+    http_response_code(404);
+    exit('Food item not found.');
+}
+if ($preselectedFood && !$lockedRestaurantId) {
+    $lockedRestaurantId = (int)$preselectedFood['restaurant_ID'];
+}
 $lockedRestaurant = $lockedRestaurantId ? getRestaurantBrowseDetails($pdo, $lockedRestaurantId) : null;
 if ($lockedRestaurantId && !$lockedRestaurant) {
     http_response_code(404);
@@ -26,12 +34,16 @@ if ($lockedRestaurantId && !$lockedRestaurant) {
 }
 
 $selectedRestaurantId = $lockedRestaurantId;
-$selectedFoodId = null;
+$selectedFoodId = $preselectedFood ? (int)$preselectedFood['food_ID'] : null;
 $selectedRating = 5;
 $reviewText = '';
 $error = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if (!verifyCsrfToken()) {
+        http_response_code(403);
+        exit('Invalid form submission.');
+    }
 
     $selectedRestaurantId = $lockedRestaurantId ?: filter_input(INPUT_POST, 'restaurant_id', FILTER_VALIDATE_INT);
     $selectedFoodId = filter_input(INPUT_POST, 'food_id', FILTER_VALIDATE_INT);
@@ -58,7 +70,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 $restaurants = getRestaurantsForReviewForm($pdo);
 $foods = getFoodsForReviewForm($pdo);
-$formAction = 'review-add.php' . ($lockedRestaurantId ? '?restaurant_id=' . (int)$lockedRestaurantId : '');
+$formQuery = [];
+if ($lockedRestaurantId) {
+    $formQuery['restaurant_id'] = (int)$lockedRestaurantId;
+}
+if ($preselectedFoodId) {
+    $formQuery['food_id'] = (int)$preselectedFoodId;
+}
+$formAction = 'review-add.php' . ($formQuery ? '?' . http_build_query($formQuery) : '');
 $cancelUrl = $lockedRestaurantId
     ? '../restaurant/restaurant-detail.php?id=' . (int)$lockedRestaurantId
     : '../member/myreviews.php';

@@ -6,10 +6,9 @@ require_once __DIR__ . '/../includes/authorization.php';
 $pdo = openDatabase();
 $user = requireLogin($pdo);
 
-requireRole($user, array('Admin', 'user'));
-if (!verifyCsrfToken()) {
+if ($user['role'] !== 'user') {
     http_response_code(403);
-    exit('You are not authorized to edit this review.');
+    exit('This page is available to members only.');
 }
 
 $memberId = getMemberIdForUser($pdo, $user['user_ID']);
@@ -27,6 +26,10 @@ if (!$review) {
 
 $error = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if (!verifyCsrfToken()) {
+        http_response_code(403);
+        exit('Invalid form submission.');
+    }
 
     $foodId = filter_input(INPUT_POST, 'food_id', FILTER_VALIDATE_INT);
     $rating = filter_input(INPUT_POST, 'rating', FILTER_VALIDATE_INT);

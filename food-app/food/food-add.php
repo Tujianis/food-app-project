@@ -1,11 +1,17 @@
 <?php
-require_once dirname(__DIR__).'/includes/header.php';
-require_once dirname(__DIR__).'/includes/nav.php';
 require_once dirname(__DIR__).'/includes/authorization.php';
 require_once dirname(__DIR__).'/includes/auth.php';
 require_once dirname(__DIR__).'/includes/db.php';
-$user = requireLogin(openDatabase());
-requireRole($user, array('Admin', 'user'));
+$pdo = openDatabase();
+$user = requireLogin($pdo);
+$restaurantId = filter_input(INPUT_GET, 'restaurant_id', FILTER_VALIDATE_INT);
+if (!$restaurantId) {
+  http_response_code(404);
+  exit('Restaurant not found.');
+}
+requireRestaurantManager($pdo, $user, $restaurantId);
+require_once dirname(__DIR__).'/includes/header.php';
+require_once dirname(__DIR__).'/includes/nav.php';
 
 ?>
     <h2>Add New Food Item</h2>
@@ -18,6 +24,7 @@ requireRole($user, array('Admin', 'user'));
 
       <div class="form-group">
         <label for="restaurant">Restaurant</label>
+        <input type="hidden" name="restaurant_id" value="<?= (int)$restaurantId ?>">
         <input type="text" id="restaurant" name="restaurant" placeholder="e.g. Island Grill" required>
       </div>
 

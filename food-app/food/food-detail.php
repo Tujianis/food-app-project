@@ -1,21 +1,21 @@
 <?php
 require_once __DIR__ . '/../includes/db.php';
-require_once dirname(__DIR__).'/includes/authorization.php';
-require_once dirname(__DIR__).'/includes/auth.php';
-
+require_once __DIR__ . '/../includes/auth.php';
 
 $foodId = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
+if (!$foodId) {
+  http_response_code(404);
+  exit('Food item not found.');
+}
+
 $pdo = openDatabase();
+$user = requireLogin($pdo);
 $food = getFoodBrowseDetails($pdo, $foodId);
 if (!$food) {
   http_response_code(404);
   exit('Food item not found.');
 }
-requireRole($user, array('user', 'Admin'));
-if (!verifyCsrfToken()) {
-    http_response_code(403);
-    exit('You are not authorized to delete this review.');
-}
+
 $reviews = getFoodReviewsWithMembers($pdo, $foodId);
 require_once dirname(__DIR__).'/includes/header.php';
 require_once dirname(__DIR__).'/includes/nav.php';
