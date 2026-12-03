@@ -5,6 +5,7 @@ require_once __DIR__ . '/includes/db.php';
 $pdo = openDatabase();
 $restaurants = getPopularRestaurants($pdo);
 require_once __DIR__ . '/includes/header.php';
+require_once __DIR__.'/includes/nav.php';
 ?>
 
     <input type="text" class="search-bar" placeholder="Search for Restaurants or food items...">
