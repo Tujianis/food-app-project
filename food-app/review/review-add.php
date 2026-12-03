@@ -6,9 +6,10 @@ require_once __DIR__ . '/../includes/authorization.php';
 $pdo = openDatabase();
 $user = requireLogin($pdo);
 
-if ($user['role'] !== 'user') {
+requireRole($user, array('user'));
+if (!verifyCsrfToken()) {
     http_response_code(403);
-    exit('This page is available to members only.');
+    exit('You are not authorized to delete this review.');
 }
 
 $memberId = getMemberIdForUser($pdo, $user['user_ID']);
@@ -31,10 +32,6 @@ $reviewText = '';
 $error = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    if (!verifyCsrfToken()) {
-        http_response_code(403);
-        exit('Invalid form submission.');
-    }
 
     $selectedRestaurantId = $lockedRestaurantId ?: filter_input(INPUT_POST, 'restaurant_id', FILTER_VALIDATE_INT);
     $selectedFoodId = filter_input(INPUT_POST, 'food_id', FILTER_VALIDATE_INT);

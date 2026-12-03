@@ -38,8 +38,8 @@ function validateRestaurant($restaurant_name, $description, $address, $owner_nam
     $email = trim($email);
     $type = trim($type);
     $membership = trim($membership);
-    if(!$name || strlen($name) > 100){
-        $errors[]="Username is required and must be less than 100 characters";
+    if(!$restaurant_name || strlen($restaurant_name) > 100){
+        $errors[]="Restaurant Name is required and must be less than 100 characters";
     }
     if(!$description || strlen($description) > 100){
         $errors[]="Description must be less than 100 characters";
@@ -50,7 +50,7 @@ function validateRestaurant($restaurant_name, $description, $address, $owner_nam
     if(!$owner_name || strlen($owner_name) > 100){
         $errors[]="Description must be less than 100 characters";
     }
-    if(!$phone || strlen($phone) == 10 || ctype_digit($phone)){
+    if(!$phone || strlen($phone) != 10 || !(ctype_digit($phone))){
         $errors[]="Phone number must be in ###-###-#### or ########## format ";
     }
     if(!$email || !(filter_var($email, FILTER_VALIDATE_EMAIL))){

@@ -30,6 +30,7 @@ require_once dirname(__DIR__).'/includes/nav.php';
         <div>
           <button class="btn" style="margin-right: 0.5rem;">Follow Restaurant</button>
           <a href="../food/food-add.php?restaurant_id=<?= (int)$restaurant['restaurant_ID'] ?>" class="btn">+ Add Food Item</a>
+          <a class="btn btn-primary" href="restaurant-delete.php?restaurant_ID=<?=$restaurantId?>">Delete Restaurant</a> 
         </div>
       </div>
     </div>

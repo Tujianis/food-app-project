@@ -1,7 +1,7 @@
 <?php
-require_once dirname(__DIR__).'../includes/db.php';
-require_once dirname(__DIR__).'../includes/validation.php';
-require_once dirname(__DIR__).'../includes/authorization.php';
+require_once dirname(__DIR__).'/includes/db.php';
+require_once dirname(__DIR__).'/includes/validation.php';
+require_once dirname(__DIR__).'/includes/authorization.php';
 
 if($_SERVER['REQUEST_METHOD']!=='POST'){
     http_response_code(405);
@@ -34,7 +34,7 @@ switch($_POST['form_name']){
             exit(implode(',', $errors));
         } else {
             try{
-                $id=updateUser(openDatabase(),$_POST);
+                $id=updateUser(openDatabase(), $_POST['user_ID'], $_POST);
                 header('Location: /admin-page.php',true,303);
                 exit;
             } catch(InvalidArgumentException $e){

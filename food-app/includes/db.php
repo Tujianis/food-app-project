@@ -23,7 +23,7 @@ function createUser($pdo, $data) {
     return (int)$pdo->lastInsertId();
 }
 function updateUser($pdo, $id, $data) {
-    $stmt=$pdo->prepare('UPDATE user SET username=? password=? role=? WHERE user_ID=?) VALUES(?,?,?,?)');
+    $stmt=$pdo->prepare('UPDATE user SET username=? password=? role=? WHERE user_ID=?');
     $stmt->execute([$data['username'], password_hash($data['password'], PASSWORD_DEFAULT), $data['role'], $id]);
     return $stmt->rowCount()===1;
 }
@@ -45,7 +45,7 @@ function createMember($pdo, $data) {
     return (int)$pdo->lastInsertId();
 }
 function updateMember($pdo, $id, $data) {
-    $stmt=$pdo->prepare('UPDATE member SET name=? email=? WHERE member_ID=?) VALUES(?,?,?,?)');
+    $stmt=$pdo->prepare('UPDATE member SET name=? email=? WHERE member_ID=?)');
     $stmt->execute([$data['name'], $data['email'], $id]);
     return $stmt->rowCount()===1;
 }
@@ -68,13 +68,28 @@ function selectMemberUserInfo($pdo, $id){
 }
 //RESTAURANT
 function createRestaurant($pdo, $data) {
-    $stmt=$pdo->prepare('INSERT INTO restaurant(restaurant_name, description, address, owner_name, phone, email, type, membership, user_ID) VALUES(?,?,?,?,?,?,?,?,?)');
-    $stmt->execute([$data['restaurant_name'],$data['description'],$data['address'],$data['owner_name'],$data['phone'],$data['email'],$data['type'],$data['membership'],$data['user_ID']]);
-    return (int)$pdo->lastInsertId();
+    try{
+        $pdo->beginTransaction();
+
+        $stmt=$pdo->prepare('INSERT INTO restaurant(restaurant_name, description, address, owner_name, phone, email, type, membership, user_ID) VALUES(?,?,?,?,?,?,?,?,?)');
+        $stmt->execute([$data['restaurant_name'],$data['description'],$data['address'],$data['owner_name'],$data['phone'],$data['email'],$data['type'],$data['membership'], $data['user_ID']]);
+        $id = (int)$pdo->lastInsertId();
+        if($data['membership'] === 'Premium'){
+            $stmtSub = $pdo->prepare('INSERT INTO subscription(restaurant_ID, amount) VALUES (?,?)');
+            $stmtSub->execute([$id, 35.99]);
+        }
+        $pdo->commit();
+        return $id;
+    } catch(Throwable $e){
+        if($pdo->inTransaction()){
+            $pdo->rollback();
+            exit;
+            }
+    }
 }
 function updateRestaurant($pdo, $id, $data) {
-    $stmt=$pdo->prepare('UPDATE restaurant SET restaurant_name=? description=? address=? owner_name=? phone=? email=? type=? WHERE restaurant_ID=?) VALUES(?,?,?,?,?,?,?,?,?)');
-    $stmt->execute([$data['restaurant_name'],$data['description'],$data['address'],$data['owner_name'],$data['phone'],$data['email'],$data['type'], $id]);
+    $stmt=$pdo->prepare('UPDATE restaurant SET restaurant_name=? description=? address=? owner_name=? phone=? email=? type=? WHERE restaurant_ID=?');
+    $stmt->execute([$data['restaurant_name'], $data['description'], $data['address'], $data['owner_name'], $data['phone'], $data['email'], $data['type'], $id]);
     return $stmt->rowCount()===1;
 }
 function viewRestaurant($pdo, $id){
@@ -101,7 +116,7 @@ function createFood($pdo, $data) {
     return (int)$pdo->lastInsertId();
 }
 function updateFood($pdo, $id, $data) {
-    $stmt=$pdo->prepare('UPDATE food SET name=? description=? type=? price=? WHERE food_ID=?) VALUES(?,?,?,?)');
+    $stmt=$pdo->prepare('UPDATE food SET name=? description=? type=? price=? WHERE food_ID=?');
     $stmt->execute([data[''],data[''],data[''],data[''], $id]);
     return $stmt->rowCount()===1;
 }
@@ -135,7 +150,7 @@ function createReview($pdo, $data) {
     return (int)$pdo->lastInsertId();
 }
 function updateReview($pdo, $id, $data) {
-    $stmt=$pdo->prepare('UPDATE review SET review_text=? rating=? WHERE review_ID=?) VALUES(?,?,?)');
+    $stmt=$pdo->prepare('UPDATE review SET review_text=? rating=? WHERE review_ID=?');
     $stmt->execute([$data['review_text'], $data['rating'], $id]);
     return $stmt->rowCount()===1;
 }

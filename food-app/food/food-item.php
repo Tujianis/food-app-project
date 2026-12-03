@@ -1,7 +1,12 @@
 <?php
 require_once dirname(__DIR__).'/includes/header.php';
 require_once dirname(__DIR__).'/includes/nav.php';
+require_once dirname(__DIR__).'/includes/authorization.php';
+require_once dirname(__DIR__).'/includes/auth.php';
+require_once dirname(__DIR__).'/includes/db.php';
 
+$user = requireLogin(openDatabase());
+requireRole($user, array('Admin'));
 ?>
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
       <h2>Food Items</h2>

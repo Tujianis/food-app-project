@@ -7,6 +7,7 @@ requireRole($user, array('Admin'));
 
 if($_SERVER['REQUEST_METHOD']==='POST'){
  if(!verifyCsrfToken()){
+    header('Location: login.php', true, 303);
     exit();
  }
  $id=filter_input(INPUT_POST,'user_ID',FILTER_VALIDATE_INT);if(!$id||$id<1){http_response_code(401);exit('Invalid ID');}
