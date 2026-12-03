@@ -37,7 +37,7 @@ require_once dirname(__DIR__).'/includes/nav.php';
     <section style="margin-top: 2rem;">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
         <h3>Available Food Items</h3>
-        <a href="../review/review-add.php" class="btn">+ Write a Review</a>
+        <a href="../review/review-add.php?restaurant_id=<?= (int)$restaurant['restaurant_ID'] ?>" class="btn">+ Write a Review</a>
       </div>
       <table class="food-table">
         <colgroup>
@@ -80,3 +80,4 @@ require_once dirname(__DIR__).'/includes/nav.php';
     </section>
 
 <?php require_once dirname(__DIR__).'/includes/footer.php'; ?>
+

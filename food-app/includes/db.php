@@ -280,4 +280,67 @@ function getFoodReviewsWithMembers($pdo, $foodId) {
     $stmt->execute([(int)$foodId]);
     return $stmt->fetchAll();
 }
+
+// Review queries are scoped to the authenticated member to prevent a member
+// from viewing, editing, or deleting another member's review.
+function getMemberIdForUser($pdo, $userId) {
+    $stmt = $pdo->prepare('SELECT member_ID FROM member WHERE user_ID = ?');
+    $stmt->execute([(int)$userId]);
+    $member = $stmt->fetch();
+    return $member ? (int)$member['member_ID'] : null;
+}
+
+function getMemberReviewsWithDetails($pdo, $memberId) {
+    $stmt = $pdo->prepare(
+        'SELECT rv.review_ID, rv.review_text, rv.rating, rv.date,
+                f.name AS food_name, r.restaurant_name
+         FROM review rv
+         INNER JOIN food f ON f.food_ID = rv.food_ID
+         INNER JOIN restaurant r ON r.restaurant_ID = f.restaurant_ID
+         WHERE rv.member_ID = ?
+         ORDER BY rv.date DESC, rv.review_ID DESC'
+    );
+    $stmt->execute([(int)$memberId]);
+    return $stmt->fetchAll();
+}
+
+function getOwnedReviewWithDetails($pdo, $reviewId, $memberId) {
+    $stmt = $pdo->prepare(
+        'SELECT rv.review_ID, rv.food_ID, rv.review_text, rv.rating,
+                f.restaurant_ID, f.name AS food_name, r.restaurant_name
+         FROM review rv
+         INNER JOIN food f ON f.food_ID = rv.food_ID
+         INNER JOIN restaurant r ON r.restaurant_ID = f.restaurant_ID
+         WHERE rv.review_ID = ? AND rv.member_ID = ?'
+    );
+    $stmt->execute([(int)$reviewId, (int)$memberId]);
+    return $stmt->fetch();
+}
+
+function getRestaurantsForReviewForm($pdo) {
+    return $pdo->query(
+        'SELECT restaurant_ID, restaurant_name FROM restaurant ORDER BY restaurant_name ASC'
+    )->fetchAll();
+}
+
+function getFoodsForReviewForm($pdo) {
+    return $pdo->query(
+        'SELECT food_ID, restaurant_ID, name FROM food ORDER BY name ASC'
+    )->fetchAll();
+}
+
+function updateOwnedReview($pdo, $reviewId, $memberId, $foodId, $rating, $reviewText) {
+    $stmt = $pdo->prepare(
+        'UPDATE review SET food_ID = ?, rating = ?, review_text = ?
+         WHERE review_ID = ? AND member_ID = ?'
+    );
+    $stmt->execute([(int)$foodId, (int)$rating, $reviewText, (int)$reviewId, (int)$memberId]);
+    return $stmt->rowCount() === 1;
+}
+
+function deleteOwnedReview($pdo, $reviewId, $memberId) {
+    $stmt = $pdo->prepare('DELETE FROM review WHERE review_ID = ? AND member_ID = ?');
+    $stmt->execute([(int)$reviewId, (int)$memberId]);
+    return $stmt->rowCount() === 1;
+}
 ?>

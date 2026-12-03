@@ -53,4 +53,4 @@ require_once dirname(__DIR__).'/includes/nav.php';
         <a href="../restaurant/restaurant-detail.php?id=<?= (int)$food['restaurant_ID'] ?>" class="btn btn-secondary">Cancel</a>
       </div>
     </form>
-<? require_once dirname(__DIR__).'/includes/footer.php'?>;
+<? require_once dirname(__DIR__).'/includes/footer.php'?>
