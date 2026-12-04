@@ -60,6 +60,13 @@ function deleteMember($pdo, $id){
     $stmt->execute([$id]);
     return $stmt->rowCount()===1;
 }
+function selectMemberFromUserId($pdo, $id){
+    $stmt = $pdo->prepare('SELECT member_ID, name, email FROM member WHERE user_ID=?');
+    $stmt->execute([$id]);
+    $member = $stmt->fetch();
+    return $member;
+
+}
 function selectMemberUserInfo($pdo, $id){
     $stmt = $pdo->prepare('SELECT user.username, user.role, member.name, member.email FROM member INNER JOIN user ON user.user_ID = member.user_ID WHERE member.member_ID=?');
     $stmt->execute(['$id']);
@@ -197,13 +204,13 @@ function getFoodReviews($pdo, $id){
 }
 //FOLLOW
 function createFollow($pdo, $data) {
-    $stmt=$pdo->prepare('INSERT INTO user(member_ID, restaurant_ID) VALUES(?,?)');
+    $stmt=$pdo->prepare('INSERT INTO follow(member_ID, restaurant_ID) VALUES(?,?)');
     $stmt->execute([$data['member_ID'], $data['restaurant_ID']]);
     return (int)$pdo->lastInsertId();
 }
-function deleteFollow($pdo, $id){
-    $stmt = $pdo->prepare('DELETE FROM follow WHERE follow_ID=?');
-    $stmt->execute([$id]);
+function deleteFollow($pdo, $mid, $rid){
+    $stmt = $pdo->prepare('DELETE FROM follow WHERE member_ID=? AND restaurant_ID=?');
+    $stmt->execute([$mid, $rid]);
     return $stmt->rowCount()===1;
 }
 function getRestaurantFollowCount($pdo, $id){
@@ -212,9 +219,15 @@ function getRestaurantFollowCount($pdo, $id){
     return $followCount;
 }
 function getUserFollows($pdo, $id){
-    $stmt = $pdo->prepare('SELECT restauraunt_ID FROM follow WHERE member_ID=?');
+    $stmt = $pdo->prepare('SELECT restaurant_ID FROM follow WHERE member_ID=?');
     $stmt->execute([$id]);
     $userFollows = $stmt->fetchAll();
+}
+function getUserFollowsRestaurant($pdo, $mid, $rid){
+    $stmt = $pdo->prepare('SELECT * FROM follow WHERE member_ID=? AND restaurant_ID=?');
+    $stmt->execute([$mid, $rid]);
+    $follow = $stmt->fetch();
+    return $follow;
 }
 //SUBSCRIPTION
 function createSubscription($pdo, $data) {
@@ -253,7 +266,7 @@ function deleteSubscription($pdo, $id){
 
 }
 function getSubscriptionRevenue($pdo){
-    $stmt = $pdo->prepare('SELECT SUM(amount) AS totalAmount FROM subscription');
+    $stmt = $pdo->prepare('SELECT SUM(amount)AS RevenueAmount FROM subscription');
     $stmt->execute();
     $totalAmount = $stmt->fetch();
     return $totalAmount;

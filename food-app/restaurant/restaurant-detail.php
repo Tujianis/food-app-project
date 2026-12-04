@@ -16,7 +16,8 @@ if (!$restaurant) {
   http_response_code(404);
   exit('Restaurant not found.');
 }
-
+$member = selectMemberFromUserId($pdo, $user['user_ID']);
+$isFollowed = getUserFollowsRestaurant($pdo, $member['member_ID'], $restaurantId);
 $foods = getRestaurantFoodsWithRatings($pdo, $restaurantId);
 $canManageRestaurant = canManageRestaurant($pdo, $user, $restaurantId);
 require_once dirname(__DIR__).'/includes/header.php';
@@ -33,7 +34,23 @@ require_once dirname(__DIR__).'/includes/nav.php';
           <p style="margin-top: 0.5rem;"><?= escapeHtml($restaurant['description']) ?></p>
         </div>
         <div>
-          <button class="btn" style="margin-right: 0.5rem;">Follow Restaurant</button>
+          <?php if($isFollowed): ?>
+            <form action="../follow/follow.php" name="delete_follow" method="post">
+              <input type="hidden" name="form_name" value="delete_follow">
+              <input type="hidden" name="member_ID" value="<?=$member['member_ID']?>">
+              <input type="hidden" value="<?=$restaurantId?>" name="restaurant_ID">
+              <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES, 'UTF-8') ?>">
+              <button type="submit"> Unfollow </button>
+            </form>
+          <?php else: ?> 
+            <form action="../follow/follow.php" name="add_follow" method="post">
+              <input type="hidden" name="form_name" value="add_follow">
+              <input type="hidden" name="member_ID" value="<?=$member['member_ID']?>">
+              <input type="hidden" value="<?=$restaurantId?>" name="restaurant_ID">
+              <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES, 'UTF-8') ?>">
+              <button type="submit"> Follow </button>
+            </form>
+          <?php endif ?>
           <?php if ($canManageRestaurant): ?>
           <a href="../food/food-add.php?restaurant_id=<?= (int)$restaurant['restaurant_ID'] ?>" class="btn">+ Add Food Item</a>
           <a class="btn btn-primary" href="restaurant-delete.php?restaurant_ID=<?=$restaurantId?>">Delete Restaurant</a> 

@@ -17,7 +17,7 @@ switch($_POST['form_name']){
             exit;
         } catch(InvalidArgumentException $e){
             http_response_code(422);
-            echo '<h1>Request could not be submitted</h1><p>'.escapeHtml($e->getMessage()).'</p><a href="user-add.php">Return to form</a>';
+            echo '<h1>Request could not be submitted</h1><p>'.escapeHtml($e->getMessage()).'</p><a href="../home.php">Return to form</a>';
         }
         break;
     case 'delete_subscription':
@@ -27,7 +27,7 @@ switch($_POST['form_name']){
                 exit;
             } catch(InvalidArgumentException $e){
                 http_response_code(422);
-                echo '<h1>Request could not be submitted</h1><p>'.escapeHtml($e->getMessage()).'</p><a href="user-update.php">Return to form</a>';
+                echo '<h1>Request could not be submitted</h1><p>'.escapeHtml($e->getMessage()).'</p><a href="../home">Return to form</a>';
             }
         break;
     default:

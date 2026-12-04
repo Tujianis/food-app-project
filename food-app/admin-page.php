@@ -7,6 +7,8 @@ require_once __DIR__.'/includes/auth.php';
 require_once __DIR__.'/includes/authorization.php';
 $user = requireLogin(openDatabase());
 requireRole($user, array('Admin'));
+$totalSubscriptionRevenue = getSubscriptionRevenue(openDatabase());
+$totRev = $totalSubscriptionRevenue['RevenueAmount'];
 ?>
 <section>
   <h2>Admin Management Portal</h2>
@@ -23,6 +25,11 @@ requireRole($user, array('Admin'));
       <h3>User Management</h3>
       <p>Create a new user account and assign its application role.</p>
       <a href="user/user-add.php" class="btn" style="margin-top: 1rem;">+ Add User</a>
+    </article>
+
+    <article class="card">
+      <h3>Subscription Revenue</h3>
+      <p><?=bcdiv($totRev,1,2);?></p>
     </article>
   </div>
 </section>
