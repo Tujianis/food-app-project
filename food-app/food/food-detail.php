@@ -16,13 +16,19 @@ if (!$food) {
   exit('Food item not found.');
 }
 
+$returnToHome = ($_GET['return_to'] ?? '') === 'home';
+$backUrl = $returnToHome
+  ? '../home.php'
+  : '../restaurant/restaurant-detail.php?id=' . (int)$food['restaurant_ID'];
+$backLabel = $returnToHome ? 'Back to Home' : 'Back to Restaurant';
+
 $reviews = getFoodReviewsWithMembers($pdo, $foodId);
 require_once dirname(__DIR__).'/includes/header.php';
 require_once dirname(__DIR__).'/includes/nav.php';
 ?>
 
     <div style="margin-bottom: 2rem;">
-      <a href="../restaurant/restaurant-detail.php?id=<?= (int)$food['restaurant_ID'] ?>" class="btn btn-secondary" style="margin-bottom: 1rem; display: inline-block;">&larr; Back to Restaurant</a>
+      <a href="<?= escapeHtml($backUrl) ?>" class="back-link">&larr; <?= escapeHtml($backLabel) ?></a>
       
       <!-- Food Item Header Info -->
       <div style="display: flex; justify-content: space-between; align-items: flex-start;">

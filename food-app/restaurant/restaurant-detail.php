@@ -25,44 +25,51 @@ require_once dirname(__DIR__).'/includes/nav.php';
 ?>
 
     <div style="margin-bottom: 2rem;">
-      <a href="../home.php" class="btn btn-secondary" style="margin-bottom: 1rem; display: inline-block;">&larr; Back to Home</a>
+      <a href="../home.php" class="back-link">&larr; Back to Home</a>
       <div style="display: flex; justify-content: space-between; align-items: flex-start;">
         <div>
-          <h2><?= escapeHtml($restaurant['restaurant_name']) ?></h2>
+          <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+            <h2><?= escapeHtml($restaurant['restaurant_name']) ?></h2>
+            <?php if($isFollowed): ?>
+              <form action="../follow/follow.php" name="delete_follow" method="post">
+                <input type="hidden" name="form_name" value="delete_follow">
+                <input type="hidden" name="member_ID" value="<?=$member['member_ID']?>">
+                <input type="hidden" value="<?=$restaurantId?>" name="restaurant_ID">
+                <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES, 'UTF-8') ?>">
+                <button type="submit" class="btn btn-secondary">Unfollow</button>
+              </form>
+            <?php else: ?>
+              <form action="../follow/follow.php" name="add_follow" method="post">
+                <input type="hidden" name="form_name" value="add_follow">
+                <input type="hidden" name="member_ID" value="<?=$member['member_ID']?>">
+                <input type="hidden" value="<?=$restaurantId?>" name="restaurant_ID">
+                <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES, 'UTF-8') ?>">
+                <button type="submit" class="btn btn-secondary">Follow</button>
+              </form>
+            <?php endif ?>
+          </div>
           <p style="color: var(--text-muted);"><?= escapeHtml($restaurant['address']) ?></p>
           <p style="margin-top: 0.5rem;">Rating: <?= $restaurant['average_rating'] === null ? 'No ratings yet' : number_format((float)$restaurant['average_rating'], 1) . ' / 5' ?> &bull; Followers: <?= (int)$restaurant['follower_count'] ?></p>
           <p style="margin-top: 0.5rem;"><?= escapeHtml($restaurant['description']) ?></p>
         </div>
-        <div>
-          <?php if($isFollowed): ?>
-            <form action="../follow/follow.php" name="delete_follow" method="post">
-              <input type="hidden" name="form_name" value="delete_follow">
-              <input type="hidden" name="member_ID" value="<?=$member['member_ID']?>">
-              <input type="hidden" value="<?=$restaurantId?>" name="restaurant_ID">
-              <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES, 'UTF-8') ?>">
-              <button type="submit"> Unfollow </button>
-            </form>
-          <?php else: ?> 
-            <form action="../follow/follow.php" name="add_follow" method="post">
-              <input type="hidden" name="form_name" value="add_follow">
-              <input type="hidden" name="member_ID" value="<?=$member['member_ID']?>">
-              <input type="hidden" value="<?=$restaurantId?>" name="restaurant_ID">
-              <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES, 'UTF-8') ?>">
-              <button type="submit"> Follow </button>
-            </form>
-          <?php endif ?>
-          <?php if ($canManageRestaurant): ?>
-          <a href="../food/food-add.php?restaurant_id=<?= (int)$restaurant['restaurant_ID'] ?>" class="btn">+ Add Food Item</a>
-          <a class="btn btn-primary" href="restaurant-delete.php?restaurant_ID=<?=$restaurantId?>">Delete Restaurant</a> 
-          <?php endif; ?>
-        </div>
+        <?php if ($canManageRestaurant): ?>
+          <div class="actions">
+            <a class="btn" href="restaurant-edit.php?restaurant_ID=<?= (int)$restaurantId ?>">Edit Restaurant</a>
+            <a class="btn btn-danger" href="restaurant-delete.php?restaurant_ID=<?= (int)$restaurantId ?>">Delete Restaurant</a>
+          </div>
+        <?php endif; ?>
       </div>
     </div>
 
     <section style="margin-top: 2rem;">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
         <h3>Available Food Items</h3>
-        <a href="../review/review-add.php?restaurant_id=<?= (int)$restaurant['restaurant_ID'] ?>" class="btn">+ Write a Review</a>
+        <div class="actions">
+          <a href="../review/review-add.php?restaurant_id=<?= (int)$restaurant['restaurant_ID'] ?>" class="btn">+ Write a Review</a>
+          <?php if ($canManageRestaurant): ?>
+            <a href="../food/food-add.php?restaurant_id=<?= (int)$restaurant['restaurant_ID'] ?>" class="btn">+ Add Food Item</a>
+          <?php endif; ?>
+        </div>
       </div>
       <table class="food-table">
         <colgroup>

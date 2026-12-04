@@ -113,9 +113,30 @@ function createRestaurant($pdo, $data) {
     }
 }
 function updateRestaurant($pdo, $id, $data) {
-    $stmt=$pdo->prepare('UPDATE restaurant SET restaurant_name=? description=? address=? owner_name=? phone=? email=? type=? WHERE restaurant_ID=?');
-    $stmt->execute([$data['restaurant_name'], $data['description'], $data['address'], $data['owner_name'], $data['phone'], $data['email'], $data['type'], $id]);
-    return $stmt->rowCount()===1;
+    $stmt = $pdo->prepare(
+        'UPDATE restaurant
+         SET restaurant_name = ?,
+             description = ?,
+             address = ?,
+             owner_name = ?,
+             phone = ?,
+             email = ?,
+             type = ?
+         WHERE restaurant_ID = ?'
+    );
+
+    $stmt->execute([
+        $data['restaurant_name'],
+        $data['description'],
+        $data['address'],
+        $data['owner_name'],
+        $data['phone'],
+        $data['email'],
+        $data['type'],
+        $id
+    ]);
+
+    return $stmt->rowCount() === 1;
 }
 function viewRestaurant($pdo, $id){
     $stmt = $pdo->prepare('SELECT restaurant_name, description, address, owner_name, phone, email, type, membership FROM restaurant WHERE restaurant_ID=?');
@@ -141,8 +162,8 @@ function createFood($pdo, $data) {
     return (int)$pdo->lastInsertId();
 }
 function updateFood($pdo, $id, $data) {
-    $stmt=$pdo->prepare('UPDATE food SET name=? description=? type=? price=? WHERE food_ID=?');
-    $stmt->execute([data[''],data[''],data[''],data[''], $id]);
+    $stmt = $pdo->prepare('UPDATE food SET name = ?, description = ?, price = ? WHERE food_ID = ?');
+    $stmt->execute([$data['name'], $data['description'], $data['price'], (int)$id]);
     return $stmt->rowCount()===1;
 }
 function viewFood($pdo, $id){
@@ -287,6 +308,25 @@ function getPopularRestaurants($pdo, $limit = null) {
             GROUP BY r.restaurant_ID, r.restaurant_name, r.address
             ORDER BY average_rating IS NULL, average_rating DESC,
                      follower_count DESC, r.restaurant_name ASC';
+
+    if ($limit !== null) {
+        $sql .= ' LIMIT ' . max(1, min((int)$limit, 50));
+    }
+    return $pdo->query($sql)->fetchAll();
+}
+
+function getPopularFoods($pdo, $limit = null) {
+    $sql = 'SELECT f.food_ID, f.restaurant_ID, f.name, f.description, f.price,
+                   r.restaurant_name,
+                   AVG(rv.rating) AS average_rating,
+                   COUNT(rv.review_ID) AS review_count
+            FROM food f
+            INNER JOIN restaurant r ON r.restaurant_ID = f.restaurant_ID
+            LEFT JOIN review rv ON rv.food_ID = f.food_ID
+            GROUP BY f.food_ID, f.restaurant_ID, f.name, f.description, f.price,
+                     r.restaurant_name
+            ORDER BY average_rating IS NULL, average_rating DESC,
+                     review_count DESC, f.name ASC';
 
     if ($limit !== null) {
         $sql .= ' LIMIT ' . max(1, min((int)$limit, 50));
