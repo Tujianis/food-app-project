@@ -1,14 +1,11 @@
 <?php
 require_once __DIR__ . '/../includes/db.php';
 require_once __DIR__ . '/../includes/auth.php';
+require_once __DIR__ . '/../includes/authorization.php';
 
 $pdo = openDatabase();
 $user = requireLogin($pdo);
-
-if ($user['role'] !== 'user') {
-    http_response_code(403);
-    exit('This page is available to members only.');
-}
+requireRole($user, array('user'));
 
 $memberId = getMemberIdForUser($pdo, $user['user_ID']);
 if ($memberId === null) {
