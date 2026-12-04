@@ -74,7 +74,12 @@ require_once dirname(__DIR__).'/includes/nav.php';
               <?php if ($canManageRestaurant): ?><td onclick="event.stopPropagation();">
                 <div class="table-actions">
                   <a href="../food/food-edit.php?id=<?= (int)$food['food_ID'] ?>" class="btn table-action-btn">Edit</a>
-                  <a href="../food/food-delete.php?id=<?= (int)$food['food_ID'] ?>" class="btn btn-danger table-action-btn">Delete</a>
+                  <form action="../food/food-delete.php" method="POST"
+                     onsubmit="return confirm('Are you sure you want to delete this food item? This cannot be undone.');">
+                    <input type="hidden" name="id" value="<?= (int)$food['food_ID'] ?>">
+                    <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES, 'UTF-8') ?>">
+                    <button type="submit" class="btn btn-danger table-action-btn">Delete</button>
+                  </form>
                 </div>
               </td><?php endif; ?>
             </tr>

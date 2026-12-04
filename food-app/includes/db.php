@@ -128,7 +128,7 @@ function getAverageRestaurantFoodRating($pdo, $id){
 //FOOD
 function createFood($pdo, $data) {
     $stmt=$pdo->prepare('INSERT INTO food(name, description, type, price, restaurant_ID) VALUES(?,?,?,?,?)');
-    $stmt->execute([data['name'],data['description'],data['type'],data['price'],data['restaurant_ID'],]);
+    $stmt->execute([$data['name'], $data['description'], $data['type'], $data['price'], $data['restaurant_ID']]);
     return (int)$pdo->lastInsertId();
 }
 function updateFood($pdo, $id, $data) {
