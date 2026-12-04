@@ -218,14 +218,39 @@ function getUserFollows($pdo, $id){
 }
 //SUBSCRIPTION
 function createSubscription($pdo, $data) {
-    $stmt=$pdo->prepare('INSERT INTO subscription(restaurant_ID, amount) VALUES(?,?)');
-    $stmt->execute([$data['restaurant_ID'], $data['amount']]);
-    return (int)$pdo->lastInsertId();
+    try{
+        $pdo->beginTransaction();
+        $stmt = $pdo->prepare('INSERT INTO subscription (restaurant_ID, amount) VALUES (?,?)');
+        $stmt->execute([$data['restaurant_ID'], $data['amount']]);
+
+        $id = (int)$pdo->lastInsertId();
+
+        $stmt1 = $pdo->prepare('UPDATE restaurant SET membership=? WHERE restaurant_ID=?');
+        $stmt1->execute(['Premium', $data['restaurant_ID']]);
+
+        $pdo->commit();
+    } catch(Throwable $e){
+        if($pdo->inTransaction()){
+            $pdo->rollback();
+        }
+        throw $e;
+    }
 }
 function deleteSubscription($pdo, $id){
-    $stmt = $pdo->prepare('DELETE FROM subscription WHERE subscription_ID=?');
-    $stmt->execute([$id]);
-    return $stmt->rowCount()===1;
+    try{
+        $pdo->beginTransaction();
+        $stmt = $pdo->prepare('DELETE FROM subscription WHERE restaurant_ID=?');
+        $stmt->execute([$id]);
+        $stmt1 = $pdo->prepare('UPDATE restaurant SET membership=? WHERE restaurant_ID=?');
+        $stmt1->execute(['Basic', $id]);
+        $pdo->commit();
+    } catch(Throwable $e){
+        if($pdo->inTransaction()){
+            $pdo->rollback();
+        }
+        throw $e;
+    }
+
 }
 function getSubscriptionRevenue($pdo){
     $stmt = $pdo->prepare('SELECT SUM(amount) AS totalAmount FROM subscription');
@@ -233,6 +258,7 @@ function getSubscriptionRevenue($pdo){
     $totalAmount = $stmt->fetch();
     return $totalAmount;
 }
+
 
 // Browse queries used by the public restaurant and food pages.
 // Keeping these here gives the page files small, focused responsibilities and

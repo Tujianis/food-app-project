@@ -16,6 +16,7 @@ if (!$restaurant) {
   http_response_code(404);
   exit('Restaurant not found.');
 }
+
 $foods = getRestaurantFoodsWithRatings($pdo, $restaurantId);
 $canManageRestaurant = canManageRestaurant($pdo, $user, $restaurantId);
 require_once dirname(__DIR__).'/includes/header.php';

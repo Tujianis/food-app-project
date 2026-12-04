@@ -39,7 +39,22 @@ if(!$r){
         <label for="type">Type</label>
         <input id="type" name="type" value="<?=escapeHtml($r['type'])?>" required>
         <button type="submit"> Update Restaurant </button>
-
     </form>
+    <?php if($r['membership'] == 'Premium'): ?>
+        <form action="../subscription/subscription.php" name="delete_subscription" method="post">
+            <input type="hidden" name="form_name" value="delete_subscription">
+            <input type="hidden" value="<?=$id?>" name="restaurant_ID">
+            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES, 'UTF-8') ?>">
+            <button type="submit"> Unsubscribe from Premium</button>
+        </form>
+    <?php else: ?> 
+        <form action="../subscription/subscription.php" name="add_subscription" method="post">
+            <input type="hidden" name="form_name" value="add_subscription">
+            <input type="hidden" value="<?=$id?>" name="restaurant_ID">
+            <input type="hidden" value="35.99" name="amount">
+            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES, 'UTF-8') ?>">
+            <button type="submit"> Subscribe to Premium for $35.99 </button>
+        </form>
+    <?php endif ?>
 </div>
 <?php require_once dirname(__DIR__).'/includes/footer.php'; ?>
