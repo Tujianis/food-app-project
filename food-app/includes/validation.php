@@ -18,8 +18,7 @@ function validateUser($username, $role, $password){
 function validateMember($name, $email){
     $errors=[];
     $username = trim($name);
-    $role = trim($email);
-    $password = trim($user_ID);
+    $email = trim($email);
     if(!$name || strlen($name) > 100){
         $errors[]="Username is required and must be less than 100 characters";
     }

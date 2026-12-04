@@ -66,6 +66,22 @@ function selectMemberUserInfo($pdo, $id){
     $memberInfo = $stmt->fetch();
     return $memberInfo;
 }
+function createUserAndMember($pdo, $data){
+    try{
+    $pdo->beginTransaction();
+    $stmt = $pdo->prepare('INSERT INTO user(username, password, role) VALUES(?,?,?)');
+    $stmt->execute([$data['username'], password_hash($data['password'], PASSWORD_DEFAULT), $data['role']]);
+    $id = (int)$pdo->lastInsertId();
+    $stmt1 =$pdo->prepare('INSERT INTO member(name, email, user_ID) VALUES (?,?,?)');
+    $stmt1->execute([$data['name'], $data['email'], $id]);
+    return $stmt1->rowCount()===1;
+    
+    } catch(Throwable $e){
+        if($pdo->inTransaction()){
+            $pdo->rollback();
+        }
+    }
+}
 //RESTAURANT
 function createRestaurant($pdo, $data) {
     try{
