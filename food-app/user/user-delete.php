@@ -19,7 +19,6 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
 if($_SERVER['REQUEST_METHOD']!=='GET'){http_response_code(405);exit('Method not allowed');}
 $id=filter_input(INPUT_GET,'user_ID',FILTER_VALIDATE_INT);if(!$id||$id<1){http_response_code(400);exit('Invalid ID');}
 $r=viewUser(openDatabase(),$id);if(!$r){http_response_code(404);exit('Not found');}
-$basePath = '..';
 require dirname(__DIR__).'/includes/header.php';
 require dirname(__DIR__).'/includes/nav.php';?>
 <main class="container py-4"><h1>Delete User</h1><p>Delete User #<?=$id?>? The user will be deleted.</p>

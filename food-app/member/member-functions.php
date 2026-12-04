@@ -6,7 +6,7 @@ require_once dirname(__DIR__).'/includes/authorization.php';
 if($_SERVER['REQUEST_METHOD']!=='POST'){
     http_response_code(405);
     exit('POST required');}
-if(!verifyCsrfToken()){
+if(!verifyCsrfToken() ){
     http_response_code(403);
     exit('Invalid CSRF');
 }

@@ -26,7 +26,7 @@ if (!$user || !password_verify($_POST['password'], $user['password'])) {
     $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
     session_regenerate_id(true);
     if($user['role'] == 'user'){
-        header('Location: member/member-view.php', true, 303);
+        header('Location: home.php', true, 303);
         exit;
     } else if($user['role'] == 'Admin') {
         header('Location: admin-page.php', true, 303);

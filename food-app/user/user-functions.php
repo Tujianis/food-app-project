@@ -18,7 +18,7 @@ switch($_POST['form_name']){
             exit(implode(',', $errors));
         } else {
             try{
-                $id=createUserAndMember(openDatabase(),$_POST);
+                $id=createUser(openDatabase(),$_POST);
                 header('Location: /admin-page.php',true,303);
                 exit;
             } catch(InvalidArgumentException $e){

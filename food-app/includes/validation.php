@@ -10,7 +10,7 @@ function validateUser($username, $role, $password){
     if(!$role || !in_array($role, array('user', 'Admin'), true)){
         $errors[]="Role must be either 'user' or 'Admin'";
     }
-    if(!$password || strlen($password) <= 8 || strlen($password) > 100){
+    if(!$password || strlen($password) < 8 || strlen($password) > 100){
         $errors[]="Password must be at least 8 characters long";
     }
     return $errors;
