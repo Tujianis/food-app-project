@@ -34,7 +34,11 @@ require_once dirname(__DIR__).'/includes/nav.php';
       <div style="display: flex; justify-content: space-between; align-items: flex-start;">
         <div>
           <h2><?= escapeHtml($food['name']) ?></h2>
-          <p style="color: var(--text-muted);">Restaurant: <?= escapeHtml($food['restaurant_name']) ?></p>
+          <p style="color: var(--text-muted);">Restaurant:
+            <a href="../restaurant/restaurant-detail.php?id=<?= (int)$food['restaurant_ID'] ?>" style="color: var(--primary-color); text-decoration: underline; font-weight: 600;">
+              <?= escapeHtml($food['restaurant_name']) ?>
+            </a>
+          </p>
           <p style="font-size: 1.1rem; font-weight: bold; color: var(--primary-color); margin-top: 0.3rem;">$<?= number_format((float)$food['price'], 2) ?></p>
           <p style="margin-top: 0.5rem;">Description: <?= escapeHtml($food['description']) ?></p>
           <p style="margin-top: 0.3rem;">Average Rating: <strong><?= $food['average_rating'] === null ? 'No ratings yet' : number_format((float)$food['average_rating'], 1) . ' / 5' ?></strong></p>
