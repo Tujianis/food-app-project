@@ -48,6 +48,22 @@ switch($_POST['form_name']){
             }
         }
         break;
+    case 'add-member-only':
+        $errors = validateMember($_POST['name'], $_POST['email']); 
+        if(count($errors) >= 1) {
+            http_response_code(403); 
+            exit(implode(',', $errors));
+        } else {
+            try{
+                $id=createMember(openDatabase(),$_POST);
+                header('Location: /home.php',true,303);
+                exit;
+            } catch(InvalidArgumentException $e){
+                http_response_code(422);
+                echo '<h1>Request could not be submitted</h1><p>'.escapeHtml($e->getMessage()).'</p><a href="member-add.php">Return to form</a>';
+            }
+        }
+        break;
     default:
         http_response_code(400);
         exit('Invalid form');

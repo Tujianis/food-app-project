@@ -20,6 +20,7 @@ require_once dirname(__DIR__).'/includes/authorization.php';
         <input type="hidden" id="role" name="role" value="user" required>
         <button type="submit"> Create Member </button>
     </form>
+    
 </div>
 
 <?php require_once dirname(__DIR__).'/includes/footer.php'; ?>

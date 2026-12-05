@@ -15,6 +15,13 @@ $totRev = $totalSubscriptionRevenue['RevenueAmount'];
   <p style="color: var(--text-muted); margin-top: 0.5rem;">Manage restaurants and user accounts.</p>
 
   <div class="card-grid">
+
+    <article class="card">
+      <h3>Subscription Revenue</h3>
+      <p><?=bcdiv($totRev,1,2);?></p>
+    </article>
+
+
     <article class="card">
       <h3>Restaurant Management</h3>
       <p>Add a restaurant to the application and assign its owner information.</p>
@@ -72,20 +79,18 @@ $totRev = $totalSubscriptionRevenue['RevenueAmount'];
     <article class="card">
       <h3>Member Management</h3>
       <p>Add a Member to an admin. Using this will create both account and user, since member relies on user.</p>
-      <a href="member/member-add.php" class="btn" style="margin-top: 1rem;">+ Add Member</a>
+      <a href="member/member-add.php" class="btn" style="margin-top: 1rem;">+ Add Member And User</a>
+      <a href="member/member-only-add.php" class="btn" style="margin-top: 1rem;">+ Add Only Member</a>
         <form method="GET" action="/member/member-view.php"> 
           <div class="form-group">
           <label for="member_ID">Member ID</label>
           <input id="member_ID" name="member_ID" required>
-          <button type="submit" class="btn"> View/Edit/Delete Review 
+          <button type="submit" class="btn"> View/Edit/Delete Member 
         </div>
       </form>
     </article>
 
-    <article class="card">
-      <h3>Subscription Revenue</h3>
-      <p><?=bcdiv($totRev,1,2);?></p>
-    </article>
+
   </div>
 </section>
 
