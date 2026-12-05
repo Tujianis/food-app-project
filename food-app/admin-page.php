@@ -71,7 +71,7 @@ $totRev = $totalSubscriptionRevenue['RevenueAmount'];
 
     <article class="card">
       <h3>Member Management</h3>
-      <p>Add a Member to an admin. ONLY DO THIS TO ADMIN WITH NO MEMBER.</p>
+      <p>Add a Member to an admin. Using this will create both account and user, since member relies on user.</p>
       <a href="member/member-add.php" class="btn" style="margin-top: 1rem;">+ Add Member</a>
         <form method="GET" action="/member/member-view.php"> 
           <div class="form-group">
