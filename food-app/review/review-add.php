@@ -60,7 +60,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'rating' => $selectedRating,
             'review_text' => $reviewText,
         ]);
-        header('Location: /member/myreviews.php?created=1', true, 303);
+        header('Location: /member/myaccount.php?created=1', true, 303);
         exit;
     }
 }
@@ -77,7 +77,7 @@ if ($preselectedFoodId) {
 $formAction = 'review-add.php' . ($formQuery ? '?' . http_build_query($formQuery) : '');
 $cancelUrl = $lockedRestaurantId
     ? '../restaurant/restaurant-detail.php?id=' . (int)$lockedRestaurantId
-    : '../member/myreviews.php';
+    : '../member/myaccount.php';
 
 require_once __DIR__ . '/../includes/header.php';
 require_once __DIR__ . '/../includes/nav.php';

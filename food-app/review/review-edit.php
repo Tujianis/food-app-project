@@ -40,7 +40,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         updateReview($pdo, $_POST['review_ID'], $_POST);
       }
         updateOwnedReview($pdo, $reviewId, $memberId, $foodId, $rating, $reviewText);
-        header('Location: /member/myreviews.php?updated=1', true, 303);
+        header('Location: /member/myaccount.php?updated=1', true, 303);
         exit;
     }
 }
@@ -89,7 +89,7 @@ require_once __DIR__ . '/../includes/nav.php';
     </div>
     <div class="actions" style="margin-top: 2rem;">
       <button type="submit" class="btn">Save Changes</button>
-      <a href="../member/myreviews.php" class="btn btn-secondary">Cancel</a>
+      <a href="../member/myaccount.php" class="btn btn-secondary">Cancel</a>
     </div>
   </form>
 </div>

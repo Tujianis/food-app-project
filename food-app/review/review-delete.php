@@ -4,7 +4,7 @@ require_once __DIR__ . '/../includes/auth.php';
 require_once __DIR__ . '/../includes/authorization.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    header('Location: /member/myreviews.php', true, 303);
+    header('Location: /member/myaccount.php', true, 303);
     exit;
 }
 $pdo = openDatabase();
@@ -20,7 +20,7 @@ if($user['role'] == 'Admin'){
 $memberId = getMemberIdForUser($pdo, $user['user_ID']);
 if ($memberId !== null && $reviewId) {
     deleteOwnedReview($pdo, $reviewId, $memberId);
-    header('Location: /member/myreviews.php?deleted=1', true, 303);
+    header('Location: /member/myaccount.php?deleted=1', true, 303);
     exit;
 }
 
