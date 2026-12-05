@@ -5,7 +5,7 @@ if(session_status() == PHP_SESSION_NONE){
 $role = $_SESSION['role'] ?? null;
 $navItems = [
   ['label' => 'Homepage', 'url' => '/home.php', 'roles'=> ['user', 'Admin']],
-  ['label' => 'My Reviews', 'url' => '/member/myreviews.php', 'roles'=> ['user']],
+  ['label' => 'My Account', 'url' => '/member/myaccount.php', 'roles'=> ['user']],
   ['label' => 'Admin Portal', 'url' => '/admin-page.php', 'roles'=> ['Admin']],
   ['label' => 'Log Out', 'url' => '/logout.php', 'roles'=> ['user', 'Admin']]
 ];

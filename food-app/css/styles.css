@@ -251,6 +251,121 @@ nav a:hover {
   margin-top: 2.5rem;
 }
 
+/* Account page */
+.account-section {
+  margin-bottom: 2.5rem;
+}
+
+.account-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.account-details-card {
+  margin-top: 1rem;
+  padding: 1.25rem;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.account-details {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.6rem 1rem;
+  margin: 0;
+}
+
+.account-details dt {
+  font-weight: 600;
+}
+
+.account-details dd {
+  margin: 0;
+}
+
+.clickable-row {
+  cursor: pointer;
+}
+
+.clickable-row:hover {
+  background-color: #fff5f5;
+}
+
+.table-link {
+  color: var(--primary-color);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.follower-link {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.follower-link:hover {
+  color: var(--primary-color);
+}
+
+.follower-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.follower-list li {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.follower-list li:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.review-card {
+  margin-bottom: 1rem;
+}
+
+.review-card-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.review-restaurant-name {
+  margin: 0.3rem 0;
+  color: var(--primary-color) !important;
+  font-weight: 600;
+}
+
+.review-date {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.review-rating {
+  margin: 0.4rem 0;
+}
+
+.review-text {
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 600px) {
+  .account-section-heading,
+  .review-card-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
 .form-errors {
   margin: 1rem 0;
   padding: 0.75rem 1rem;

@@ -24,7 +24,7 @@ if(!$r){
     <dt>Email</dt>
         <dd><?=escapeHtml($r['email'])?></dd>
 </dl>
-<a class="btn btn-primary" href="myreviews.php">My Reviews</a> 
+<a class="btn btn-primary" href="myaccount.php">My Account</a>
 <a class="btn btn-primary" href="member-edit.php?member_ID=<?=$id?>">Edit User</a> 
 <a class="btn btn-primary" href="member-delete.php?member_ID=<?=$id?>">Delete User</a> 
 <?php require_once dirname(__DIR__).'/includes/footer.php';?>

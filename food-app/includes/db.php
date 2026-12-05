@@ -23,7 +23,7 @@ function createUser($pdo, $data) {
     return (int)$pdo->lastInsertId();
 }
 function updateUser($pdo, $id, $data) {
-    $stmt=$pdo->prepare('UPDATE user SET username=?, password=?, role=? WHERE user_ID=?');
+    $stmt=$pdo->prepare('UPDATE user SET username=? password=? role=? WHERE user_ID=?');
     $stmt->execute([$data['username'], password_hash($data['password'], PASSWORD_DEFAULT), $data['role'], $id]);
     return $stmt->rowCount()===1;
 }
@@ -45,7 +45,7 @@ function createMember($pdo, $data) {
     return (int)$pdo->lastInsertId();
 }
 function updateMember($pdo, $id, $data) {
-    $stmt= $pdo->prepare('UPDATE member SET name=?, email=? WHERE member_ID=?');
+    $stmt=$pdo->prepare('UPDATE member SET name=? email=? WHERE member_ID=?)');
     $stmt->execute([$data['name'], $data['email'], $id]);
     return $stmt->rowCount()===1;
 }
@@ -69,7 +69,7 @@ function selectMemberFromUserId($pdo, $id){
 }
 function selectMemberUserInfo($pdo, $id){
     $stmt = $pdo->prepare('SELECT user.username, user.role, member.name, member.email FROM member INNER JOIN user ON user.user_ID = member.user_ID WHERE member.member_ID=?');
-    $stmt->execute(['$id']);
+    $stmt->execute([(int)$id]);
     $memberInfo = $stmt->fetch();
     return $memberInfo;
 }
@@ -196,12 +196,12 @@ function createReview($pdo, $data) {
     return (int)$pdo->lastInsertId();
 }
 function updateReview($pdo, $id, $data) {
-    $stmt=$pdo->prepare('UPDATE review SET review_text=?, rating=? WHERE review_ID=?');
+    $stmt=$pdo->prepare('UPDATE review SET review_text=? rating=? WHERE review_ID=?');
     $stmt->execute([$data['review_text'], $data['rating'], $id]);
     return $stmt->rowCount()===1;
 }
 function viewReview($pdo, $id){
-    $stmt = $pdo->prepare('SELECT * FROM review WHERE review_ID=?');
+    $stmt = $pdo->prepare('SELECT review_text, rating FROM review WHERE review_ID=?');
     $stmt->execute([$id]);
     $review = $stmt->fetch();
     return $review;
@@ -413,6 +413,39 @@ function getMemberReviewsWithDetails($pdo, $memberId) {
          ORDER BY rv.date DESC, rv.review_ID DESC'
     );
     $stmt->execute([(int)$memberId]);
+    return $stmt->fetchAll();
+}
+
+function getFollowedRestaurantsWithDetails($pdo, $memberId) {
+    $stmt = $pdo->prepare(
+        'SELECT r.restaurant_ID, r.restaurant_name,
+                AVG(rv.rating) AS average_rating,
+                COUNT(rv.review_ID) AS review_count
+         FROM restaurant r
+         INNER JOIN (
+             SELECT DISTINCT restaurant_ID
+             FROM follow
+             WHERE member_ID = ?
+         ) AS fl ON fl.restaurant_ID = r.restaurant_ID
+         LEFT JOIN food f ON f.restaurant_ID = r.restaurant_ID
+         LEFT JOIN review rv ON rv.food_ID = f.food_ID
+         GROUP BY r.restaurant_ID, r.restaurant_name
+         ORDER BY r.restaurant_name ASC'
+    );
+    $stmt->execute([(int)$memberId]);
+    return $stmt->fetchAll();
+}
+
+function getRestaurantFollowerUsernames($pdo, $restaurantId) {
+    $stmt = $pdo->prepare(
+        'SELECT DISTINCT u.username
+         FROM follow fl
+         INNER JOIN member m ON m.member_ID = fl.member_ID
+         INNER JOIN user u ON u.user_ID = m.user_ID
+         WHERE fl.restaurant_ID = ?
+         ORDER BY u.username ASC'
+    );
+    $stmt->execute([(int)$restaurantId]);
     return $stmt->fetchAll();
 }
 

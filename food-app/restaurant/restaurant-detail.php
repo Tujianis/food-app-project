@@ -5,7 +5,8 @@ require_once __DIR__ . '/../includes/authorization.php';
 
 $restaurantId = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
 if (!$restaurantId) {
-  $restaurantId = $_POST['restaurant_id'];
+  http_response_code(404);
+  exit('Restaurant not found.');
 }
 
 $pdo = openDatabase();
@@ -48,7 +49,7 @@ require_once dirname(__DIR__).'/includes/nav.php';
             <?php endif ?>
           </div>
           <p style="color: var(--text-muted);"><?= escapeHtml($restaurant['address']) ?></p>
-          <p style="margin-top: 0.5rem;">Rating: <?= $restaurant['average_rating'] === null ? 'No ratings yet' : number_format((float)$restaurant['average_rating'], 1) . ' / 5' ?> &bull; Followers: <?= (int)$restaurant['follower_count'] ?></p>
+          <p style="margin-top: 0.5rem;">Rating: <?= $restaurant['average_rating'] === null ? 'No ratings yet' : number_format((float)$restaurant['average_rating'], 1) . ' / 5' ?> &bull; <a href="restaurant-followers.php?id=<?= (int)$restaurantId ?>" class="follower-link">Followers: <?= (int)$restaurant['follower_count'] ?></a></p>
           <p style="margin-top: 0.5rem;"><?= escapeHtml($restaurant['description']) ?></p>
         </div>
         <?php if ($canManageRestaurant): ?>
@@ -116,4 +117,3 @@ require_once dirname(__DIR__).'/includes/nav.php';
     </section>
 
 <?php require_once dirname(__DIR__).'/includes/footer.php'; ?>
-
