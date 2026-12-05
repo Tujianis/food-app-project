@@ -5,6 +5,8 @@ require_once dirname(__DIR__).'/includes/authorization.php';
 require_once dirname(__DIR__).'/includes/validation.php';
 $pdo = openDatabase();
 $user = requireLogin($pdo);
+
+requireRole($user['role'], array('user','Admin'))
 $id=filter_input(INPUT_GET,'restaurant_ID',FILTER_VALIDATE_INT);
 if(!$id||$id<1){
     http_response_code(400);

@@ -6,10 +6,7 @@ require_once __DIR__ . '/../includes/authorization.php';
 $pdo = openDatabase();
 $user = requireLogin($pdo);
 
-if ($user['role'] !== 'user') {
-    http_response_code(403);
-    exit('This page is available to members only.');
-}
+requireRole($user['role'], array('user', 'Admin'))
 
 $memberId = getMemberIdForUser($pdo, $user['user_ID']);
 if ($memberId === null) {
