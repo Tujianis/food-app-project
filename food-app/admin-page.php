@@ -19,12 +19,67 @@ $totRev = $totalSubscriptionRevenue['RevenueAmount'];
       <h3>Restaurant Management</h3>
       <p>Add a restaurant to the application and assign its owner information.</p>
       <a href="restaurant/restaurant-add.php" class="btn" style="margin-top: 1rem;">+ Add Restaurant</a>
+        <form method="POST" action="/restaurant/restaurant-detail.php"> 
+          <div class="form-group">
+          <label for="restaurant_id">Restaurant ID</label>
+          <input id="restaurant_id" name="restaurant_id" required>
+          <button type="submit" class="btn"> View/Edit/Delete Restaurant 
+        </div>
+      </form>
     </article>
 
     <article class="card">
       <h3>User Management</h3>
       <p>Create a new user account and assign its application role.</p>
       <a href="user/user-add.php" class="btn" style="margin-top: 1rem;">+ Add User</a>
+      <form method="POST" action="/user/user-view.php"> 
+          <div class="form-group">
+          <label for="user_id">User ID to View</label>
+          <input id="user_id" name="user_id" required>
+          <button type="submit" class="btn"> View/Edit/Delete User 
+        </div>
+      </form>
+
+
+    </article>
+
+    <article class="card">
+      <h3>Food Management</h3>
+      <p>Add a food to the application.</p>
+      <a href="food/food-add.php" class="btn" style="margin-top: 1rem;">+ Add Food</a>
+        <form method="POST" action="/food/food-item.php"> 
+          <div class="form-group">
+          <label for="food_id">Food ID</label>
+          <input id="food_id" name="food_id" required>
+          <button type="submit" class="btn"> View/Edit/Delete Food 
+        </div>
+      </form>
+    </article>
+
+    <article class="card">
+      <h3>Review Management</h3>
+      <p>Add a review to the application.</p>
+      <a href="review/review-add.php" class="btn" style="margin-top: 1rem;">+ Add Review</a>
+        <form method="GET" action="/review/review-view.php"> 
+          <div class="form-group">
+          <label for="review_ID">Review ID</label>
+          <input id="review_ID" name="review_ID" required>
+          <button type="submit" class="btn"> View/Edit/Delete Review 
+        </div>
+      </form>
+    </article>
+
+    <article class="card">
+      <h3>Member Management</h3>
+      <p>Add a Member to an admin. ONLY DO THIS TO ADMIN WITH NO MEMBER.</p>
+      <a href="member/member-add.php" class="btn" style="margin-top: 1rem;">+ Add Member</a>
+        <form method="GET" action="/member/member-view.php"> 
+          <div class="form-group">
+          <label for="member_ID">Member ID</label>
+          <input id="member_ID" name="member_ID" required>
+          <button type="submit" class="btn"> View/Edit/Delete Review 
+        </div>
+      </form>
     </article>
 
     <article class="card">

@@ -6,7 +6,7 @@ require_once __DIR__ . '/../includes/authorization.php';
 $pdo = openDatabase();
 $user = requireLogin($pdo);
 
-requireRole($user['role'], array('user', 'Admin'))
+requireRole($user['role'], array('user', 'Admin'));
 
 $memberId = getMemberIdForUser($pdo, $user['user_ID']);
 if ($memberId === null) {

@@ -19,12 +19,12 @@ if(!$r){
 }
 ?>
 <dl>
-    <dt>Username</dt>
+    <dt>Name</dt>
         <dd><?=escapeHtml($r['name'])?></dd>
-    <dt>Role</dt>
+    <dt>Email</dt>
         <dd><?=escapeHtml($r['email'])?></dd>
 </dl>
 <a class="btn btn-primary" href="myreviews.php">My Reviews</a> 
-<a class="btn btn-primary" href="member-update.php?member_ID=<?=$id?>">Edit User</a> 
+<a class="btn btn-primary" href="member-edit.php?member_ID=<?=$id?>">Edit User</a> 
 <a class="btn btn-primary" href="member-delete.php?member_ID=<?=$id?>">Delete User</a> 
 <?php require_once dirname(__DIR__).'/includes/footer.php';?>

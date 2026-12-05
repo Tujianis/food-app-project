@@ -7,11 +7,15 @@ require_once dirname(__DIR__).'/includes/nav.php';
 
 $user = requireLogin(openDatabase());
 requireRole($user, array('Admin'));
+if($_SERVER['REQUEST_METHOD'] == 'POST'){
+    $url = $_POST['user_id'];
+    header('Location: ../user/user-view.php?user_ID=' . $url, true, 303);
+}
+
 
 $id=filter_input(INPUT_GET,'user_ID',FILTER_VALIDATE_INT);
 if(!$id||$id<1){
-    http_response_code(400);
-    exit('Invalid User ID');
+    $id = $_POST['user_id'];
 }
 $r=viewUser(openDatabase(),$id);
 if(!$r){

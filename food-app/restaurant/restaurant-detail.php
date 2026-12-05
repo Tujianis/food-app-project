@@ -5,8 +5,7 @@ require_once __DIR__ . '/../includes/authorization.php';
 
 $restaurantId = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
 if (!$restaurantId) {
-  http_response_code(404);
-  exit('Restaurant not found.');
+  $restaurantId = $_POST['restaurant_id'];
 }
 
 $pdo = openDatabase();

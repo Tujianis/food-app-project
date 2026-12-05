@@ -10,14 +10,14 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 $pdo = openDatabase();
 $user = requireLogin($pdo);
 requireRole($user, array('Admin', 'user'));
-
-$memberId = getMemberIdForUser($pdo, $user['user_ID']);
 $reviewId = filter_input(INPUT_POST, 'review_id', FILTER_VALIDATE_INT);
-if($user['role' == 'Admin']){
+
+if($user['role'] == 'Admin'){
     deleteReview($pdo, $reviewId);
     header('Location: /admin-page.php?deleted=1', true, 303);
     exit;
 }
+$memberId = getMemberIdForUser($pdo, $user['user_ID']);
 if ($memberId !== null && $reviewId) {
     deleteOwnedReview($pdo, $reviewId, $memberId);
     header('Location: /member/myreviews.php?deleted=1', true, 303);

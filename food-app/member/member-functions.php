@@ -3,6 +3,8 @@ require_once dirname(__DIR__).'/includes/db.php';
 require_once dirname(__DIR__).'/includes/validation.php';
 require_once dirname(__DIR__).'/includes/authorization.php';
 
+$pdo = openDatabase();
+
 if($_SERVER['REQUEST_METHOD']!=='POST'){
     http_response_code(405);
     exit('POST required');}
@@ -10,6 +12,8 @@ if(!verifyCsrfToken() ){
     http_response_code(403);
     exit('Invalid CSRF');
 }
+$memId = filter_input(INPUT_POST, 'member_ID', FILTER_VALIDATE_INT);
+
 switch($_POST['form_name']){
     case 'add_member':
         $errors = validateUser($_POST['username'], $_POST['role'], $_POST['password']);
@@ -35,9 +39,9 @@ switch($_POST['form_name']){
             exit(implode(',', $errors));
         } else {
             try{
-                $id=updateMember(openDatabase(), $_POST['member_ID'], $_POST);
-                header('Location: /home.php',true,303);
-                exit;
+                $id = updateMember($pdo, $memId, $_POST);
+                header('Location: ../member/member-view.php?member_ID=' . $memId, true,303);
+                exit();
             } catch(InvalidArgumentException $e){
                 http_response_code(422);
                 echo '<h1>Request could not be submitted</h1><p>'.escapeHtml($e->getMessage()).'</p><a href="member-update.php">Return to form</a>';

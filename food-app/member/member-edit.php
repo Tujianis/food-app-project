@@ -21,11 +21,11 @@ if(!$r){
    <form action="member-functions.php" name="update_member" method="post">
         <input type="hidden" name="form_name" value="update_member">
         <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES, 'UTF-8') ?>">
-        <input type="hidden" name="member_ID" value="<?$id?>">
+        <input type="hidden" name="member_ID" value="<?=(int)$id?>">
         <label for="name">Name</label>
-        <input type="text" name="name" value="<?=escapeHtml($r['name'])?>" required>
+        <input id="name" type="text" name="name" value="<?=escapeHtml($r['name'])?>" required>
         <label for="email">Email</label>
-        <input id="email" name="email" value="<?=escapeHtml($r['email'])?>" required>
+        <input id="email" name="email" type="text" value="<?=escapeHtml($r['email'])?>" required>
         <button type="submit"> Update Member </button>
     </form>
 </div>

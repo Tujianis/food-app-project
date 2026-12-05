@@ -6,8 +6,8 @@ require_once __DIR__ . '/../includes/authorization.php';
 $pdo = openDatabase();
 $user = requireLogin($pdo);
 
-requireRole($user, array('user', 'Admin'))
-
+requireRole($user, array('user', 'Admin'));
+if($_POST['role'] != 'Admin') {
 $memberId = getMemberIdForUser($pdo, $user['user_ID']);
 $reviewId = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
 if ($memberId === null || !$reviewId) {
@@ -20,14 +20,14 @@ if (!$review) {
     http_response_code(404);
     exit('Review not found.');
 }
-
+}
 $error = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!verifyCsrfToken()) {
         http_response_code(403);
         exit('Invalid form submission.');
     }
-
+    
     $foodId = filter_input(INPUT_POST, 'food_id', FILTER_VALIDATE_INT);
     $rating = filter_input(INPUT_POST, 'rating', FILTER_VALIDATE_INT);
     $reviewText = trim($_POST['review_text'] ?? '');
@@ -36,6 +36,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!$food || $rating === false || $rating < 1 || $rating > 5 || $reviewText === '') {
         $error = 'Please select a food item, choose a rating, and enter a review.';
     } else {
+      if($_POST['role'] == 'Admin'){
+        updateReview($pdo, $_POST['review_ID'], $_POST);
+      }
         updateOwnedReview($pdo, $reviewId, $memberId, $foodId, $rating, $reviewText);
         header('Location: /member/myreviews.php?updated=1', true, 303);
         exit;

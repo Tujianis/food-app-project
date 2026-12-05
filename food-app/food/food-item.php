@@ -10,13 +10,12 @@ requireRole($user, array('Admin', 'user'));
 
 $id=filter_input(INPUT_GET,'food_ID',FILTER_VALIDATE_INT);
 if(!$id||$id<1){
-    http_response_code(400);
-    exit('Invalid Food ID');
+    $id = $_POST['food_id'];
 }
 $r=viewFood(openDatabase(),$id);
 if(!$r){
     http_response_code(404);
-    exit('User not found');
+    exit('Food not found');
 }
 ?>
 <dl>
@@ -31,7 +30,11 @@ if(!$r){
       </dl>
 
 
-<a class="btn btn-primary" href="food-edit.php?food_ID=<?=$id?>">Edit Food</a> 
-<a class="btn btn-primary" href="food-delete.php?food_ID=<?=$id?>">Delete Food</a> 
+<a class="btn btn-primary" href="food-edit.php?id=<?=$id?>">Edit Food</a> 
+<form action="food-delete.php?food_ID=<?=$id?>" method="POST">
+    <input type="hidden" name="id" value="<?=$id?>">
+    <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES, 'UTF-8') ?>">
+    <button type="submit" class="btn btn-danger"> Delete Food </button>
+</form> 
 
 <?php require_once dirname(__DIR__).'/includes/footer.php'; ?>
