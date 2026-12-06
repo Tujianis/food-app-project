@@ -9,7 +9,8 @@ cd ./food-app
 php -S 0.0.0.0:8000
 ```
 ## Folders
-|--|--|
+|Folder|What it does| 
+|---|---|
 | `css/` | CSS file |
 | `follow` | handles the 'follow' logic |
 | `food/` | handles the 'food' logic and webpages CRUD |
