@@ -28,7 +28,7 @@ switch($_POST['form_name']){
         }
         break;
     case 'update_user':
-        $errors = validateUser($_POST['username'], $_POST['password'], $_POST['role']); 
+        $errors = validateUser($_POST['username'], $_POST['role'], $_POST['password']); 
         if(count($errors) >= 1) {
             http_response_code(403); 
             exit(implode(',', $errors));
