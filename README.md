@@ -32,6 +32,7 @@ Entire Drive: `https://drive.google.com/drive/folders/1pFBwar69LHo_v8sszc-H0e5Fm
 All Use Case Summary: `https://docs.google.com/document/d/1rpENDKowfTiUknQy6hIjMDi2FEH2kCDh/edit`
 
 ## Login, password, and roles
+| Username | Password | Role |
 | bsmith | `mysecret` | Admin, able to interact with everything, though on unique pages |
 | pjones | `acrobat` | user, able to interact as a normal user, no admin access |
 | All other users in initial seed | `acrobat` | Various users. 16-20 are seed business owners |
