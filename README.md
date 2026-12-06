@@ -73,3 +73,5 @@ AI was used in the development and testing of some of the code base, as well as 
 ## Ethical Considerations
 
 Some of the ethcial considerations were based around access and ease of use. Allowing all users to have access to everything any user could would simplify development but be insecure. As was stated in the presentation video, following the principle of 'least privilege' is a good idea in any situation, especially so of admins. Making sure that Admins have access to everything, but not easy access to everything, is an obfuscation step that is helpful, if not annoying on the side of an administrator, but protecting the integrity of data as part of the CIA cybersecurity triad is essential. We approached this by making sure that every route that wasn't creating an account or the home page was protected, and where it could cause some problems for some user, it helps to make sure that only logged-in users can meaningfully interact with the website. 
+
+Further ethical considerations can be found here: `https://docs.google.com/document/d/1sx_wcfRe9qCg4jpAcfcgNtxrubSCCRON/edit`
