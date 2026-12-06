@@ -53,7 +53,13 @@ $totRev = $totalSubscriptionRevenue['RevenueAmount'];
     <article class="card">
       <h3>Food Management</h3>
       <p>Add a food to the application.</p>
-      <a href="food/food-add.php" class="btn" style="margin-top: 1rem;">+ Add Food</a>
+        <form method="POST" action="/food/food-add.php"> 
+          <div class="form-group">
+          <label for="restaurant_id">Restaurant ID</label>
+          <input id="restaurant_id" name="restaurant_id" required>
+          <button type="submit" class="btn"> Add Food to Restaurant 
+        </div>
+      </form>
         <form method="POST" action="/food/food-item.php"> 
           <div class="form-group">
           <label for="food_id">Food ID</label>

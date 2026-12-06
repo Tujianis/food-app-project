@@ -6,8 +6,7 @@ $pdo = openDatabase();
 $user = requireLogin($pdo);
 $restaurantId = filter_input(INPUT_GET, 'restaurant_id', FILTER_VALIDATE_INT);
 if (!$restaurantId) {
-  http_response_code(404);
-  exit('Restaurant not found.');
+  $restaurantId = $_POST['restaurant_id'];
 }
 requireRestaurantManager($pdo, $user, $restaurantId);
 $restaurant = getRestaurantBrowseDetails($pdo, $restaurantId);
