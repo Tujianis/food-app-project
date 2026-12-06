@@ -56,11 +56,15 @@ All Use Case Summary: `https://docs.google.com/document/d/1rpENDKowfTiUknQy6hIjM
 
 ## Team Contribution
 
-Brayden Riding - Various CRUDS, CSS, debugging
-Puuvai Duarte - Final Documentation and Use Case Docs
-Benjamin Hinchman - includes, database, admin page and Various CRUDS, debugging
+Brayden Riding - Various CRUDS, CSS, debugging.
+
+Puuvai Duarte - Final Documentation and Use Case Docs.
+
+Benjamin Hinchman - includes, database, admin page and Various CRUDS, debugging.
+
 
 ## AI Use Disclosure
+
 AI was used in the development and testing of some of the code base, as well as some use case documents. Group takes full responsibility for the output of all AI prompts and suggestions.
 
 ## Ethical Considerations
