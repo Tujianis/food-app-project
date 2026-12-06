@@ -9,7 +9,7 @@ cd ./food-app
 php -S 0.0.0.0:8000
 ```
 ## Folders
-
+|--|--|
 | `css/` | CSS file |
 | `follow` | handles the 'follow' logic |
 | `food/` | handles the 'food' logic and webpages CRUD |
@@ -33,6 +33,7 @@ All Use Case Summary: `https://docs.google.com/document/d/1rpENDKowfTiUknQy6hIjM
 
 ## Login, password, and roles
 | Username | Password | Role |
+| --- | --- | --- |
 | bsmith | `mysecret` | Admin, able to interact with everything, though on unique pages |
 | pjones | `acrobat` | user, able to interact as a normal user, no admin access |
 | All other users in initial seed | `acrobat` | Various users. 16-20 are seed business owners |
