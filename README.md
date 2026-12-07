@@ -29,7 +29,8 @@ php -S 0.0.0.0:8000
 An empty one was provided with the submission.
 
 ## Two Interactive (multiple Database) Use Case Document
-`https://drive.google.com/drive/folders/1pFBwar69LHo_v8sszc-H0e5Fm21sCzCR`
+
+`https://drive.google.com/file/d/1NhoU74AJDJmz8WwuUwzj6BHtCI6bb8nK/view?usp=sharing`
 
 ## Google Docs Link
 Entire Drive: `https://drive.google.com/drive/folders/1pFBwar69LHo_v8sszc-H0e5Fm21sCzCR?usp=drive_link`
