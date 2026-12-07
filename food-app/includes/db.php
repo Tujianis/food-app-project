@@ -23,7 +23,7 @@ function createUser($pdo, $data) {
     return (int)$pdo->lastInsertId();
 }
 function updateUser($pdo, $id, $data) {
-    $stmt=$pdo->prepare('UPDATE user SET username=? password=? role=? WHERE user_ID=?');
+    $stmt=$pdo->prepare('UPDATE user SET username=?, password=?, role=? WHERE user_ID=?');
     $stmt->execute([$data['username'], password_hash($data['password'], PASSWORD_DEFAULT), $data['role'], $id]);
     return $stmt->rowCount()===1;
 }
@@ -45,7 +45,7 @@ function createMember($pdo, $data) {
     return (int)$pdo->lastInsertId();
 }
 function updateMember($pdo, $id, $data) {
-    $stmt=$pdo->prepare('UPDATE member SET name=? email=? WHERE member_ID=?)');
+    $stmt=$pdo->prepare('UPDATE member SET name=?, email=? WHERE member_ID=?');
     $stmt->execute([$data['name'], $data['email'], $id]);
     return $stmt->rowCount()===1;
 }
@@ -196,7 +196,7 @@ function createReview($pdo, $data) {
     return (int)$pdo->lastInsertId();
 }
 function updateReview($pdo, $id, $data) {
-    $stmt=$pdo->prepare('UPDATE review SET review_text=? rating=? WHERE review_ID=?');
+    $stmt=$pdo->prepare('UPDATE review SET review_text=?, rating=? WHERE review_ID=?');
     $stmt->execute([$data['review_text'], $data['rating'], $id]);
     return $stmt->rowCount()===1;
 }
