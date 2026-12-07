@@ -35,8 +35,9 @@ An empty one was provided with the submission.
 ## Google Docs Link
 Entire Drive: `https://drive.google.com/drive/folders/1pFBwar69LHo_v8sszc-H0e5Fm21sCzCR?usp=drive_link`
 
-All Use Case Summary: `https://docs.google.com/document/d/1rpENDKowfTiUknQy6hIjMDi2FEH2kCDh/edit`
-Sample Wireframse: `https://drive.google.com/file/d/1w4yitsssFgfAGwqemQW9maEyOZdewe3e/view?usp=drive_link`
+All Use Case: `https://drive.google.com/drive/folders/1rNUhpPnumeZadFRbGVXBjrDwNZBb45Av?usp=drive_link`
+Use Case Table: `https://docs.google.com/document/d/1XCIuM4yxrmNLhLyRXcufjjWRqNSFDrDE/edit?usp=drive_link&ouid=107667655374546497113&rtpof=true&sd=true`
+Sample Wireframe: `https://drive.google.com/file/d/1w4yitsssFgfAGwqemQW9maEyOZdewe3e/view?usp=drive_link`
 Sample ERD: `https://drive.google.com/file/d/1MyYr6TzavLfj0j_S0M3TxoPVp8NVQGeX/view?usp=sharing`
 `
 ## Login, password, and roles
